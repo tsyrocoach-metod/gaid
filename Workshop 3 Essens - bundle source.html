@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Воркшоп №3 · Практикум по вайбкодингу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="deck-stage.js"></script>
+<script src="image-slot.js"></script>
+<style>
+  :root {
+    /* === Essens palette === */
+    --bg-white: #FFFFFF;
+    --bg-snow: #f9f7f8;
+    --bg-ice: #f3faff;
+    --bg-cloud: #dcecf9;
+    --bg-muted: #f1f1f1;
+    --bg-deep: #0c1a2e;
+    --bg-dark: #122240;
+    --bg-dark-card: #1a2d4a;
+
+    --blue: #0486d4;
+    --blue-hover: #0d7cbe;
+    --blue-light: #9ad5f8;
+    --blue-pale: #dcecf9;
+    --blue-soft: rgba(4, 134, 212, 0.12);
+    --blue-glow: rgba(4, 134, 212, 0.3);
+    --blue-gradient: linear-gradient(135deg, #0486d4 0%, #0d7cbe 100%);
+
+    --rose: #ec79a1;
+    --rose-bright: #ff87b0;
+    --rose-soft: rgba(236, 121, 161, 0.12);
+    --rose-glow: rgba(236, 121, 161, 0.25);
+    --rose-gradient: linear-gradient(135deg, #ec79a1 0%, #ff87b0 100%);
+
+    --green: #34c759;
+    --green-soft: rgba(52, 199, 89, 0.12);
+    --orange: #ff9500;
+    --orange-soft: rgba(255, 149, 0, 0.12);
+
+    --text-dark: #1a1a2e;
+    --text-primary: #51627d;
+    --text-secondary: #7a8ea8;
+    --text-muted: #acb4c1;
+    --text-white: #FFFFFF;
+    --text-light: #e0e8f0;
+    --text-light-secondary: #8ba3c7;
+
+    --border: rgba(4, 134, 212, 0.12);
+    --border-accent: rgba(4, 134, 212, 0.3);
+    --border-light: rgba(0, 0, 0, 0.06);
+
+    --radius-xs: 6px;
+    --radius-sm: 14px;
+    --radius: 24px;
+    --radius-lg: 36px;
+    --radius-xl: 72px;
+
+    --font: 'Nunito Sans', Arial, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --shadow-blue: 0 12px 40px rgba(4, 134, 212, 0.15);
+    --shadow-rose: 0 12px 40px rgba(236, 121, 161, 0.15);
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.05);
+
+    /* === Type scale (1920x1080) === */
+    --type-hero: 132px;
+    --type-title: 84px;
+    --type-subtitle: 48px;
+    --type-h3: 38px;
+    --type-body: 30px;
+    --type-small: 26px;
+    --type-label: 24px;
+    --type-mega: 200px;
+
+    /* === Spacing === */
+    --pad-top: 100px;
+    --pad-bottom: 90px;
+    --pad-x: 120px;
+    --gap-title: 56px;
+    --gap-item: 32px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { background: #000; font-family: var(--font); }
+
+  deck-stage section {
+    font-family: var(--font);
+    color: var(--text-primary);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ---- Backgrounds ---- */
+  .bg-snow { background: var(--bg-snow); }
+  .bg-white { background: var(--bg-white); }
+  .bg-cloud { background: var(--bg-cloud); }
+  .bg-ice { background: var(--bg-ice); }
+  .bg-dark { background: var(--bg-deep); color: var(--text-light); }
+
+  .bg-essens {
+    background:
+      radial-gradient(ellipse at 15% 30%, rgba(236,121,161,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 70%, rgba(4,134,212,0.15) 0%, transparent 50%),
+      var(--bg-snow);
+  }
+
+  .bg-cloud-soft {
+    background:
+      radial-gradient(ellipse at 20% 40%, rgba(236,121,161,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 60%, rgba(4,134,212,0.12) 0%, transparent 50%),
+      var(--bg-cloud);
+  }
+
+  .bg-cta {
+    background:
+      radial-gradient(ellipse at 50% 80%, rgba(236,121,161,0.22) 0%, transparent 55%),
+      radial-gradient(ellipse at 10% 30%, rgba(4,134,212,0.15) 0%, transparent 55%),
+      var(--bg-cloud);
+  }
+
+  /* Decorative dots */
+  .dots::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle 6px at 78% 22%, rgba(4,134,212,0.20) 0%, transparent 100%),
+      radial-gradient(circle 8px at 85% 38%, rgba(4,134,212,0.16) 0%, transparent 100%),
+      radial-gradient(circle 5px at 92% 15%, rgba(4,134,212,0.14) 0%, transparent 100%),
+      radial-gradient(circle 7px at 88% 60%, rgba(4,134,212,0.10) 0%, transparent 100%),
+      radial-gradient(circle 6px at 10% 78%, rgba(236,121,161,0.20) 0%, transparent 100%),
+      radial-gradient(circle 8px at 6% 60%, rgba(236,121,161,0.16) 0%, transparent 100%),
+      radial-gradient(circle 5px at 18% 88%, rgba(236,121,161,0.14) 0%, transparent 100%),
+      radial-gradient(circle 7px at 14% 45%, rgba(236,121,161,0.10) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .slide-inner {
+    position: relative;
+    z-index: 2;
+    padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---- Typography ---- */
+  .label {
+    font-size: var(--type-label);
+    font-weight: 700;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+  }
+  .label.rose { color: var(--rose); }
+  .label.muted { color: var(--text-secondary); }
+  .label.light { color: var(--blue-light); }
+
+  .title {
+    font-size: var(--type-title);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    color: var(--text-dark);
+  }
+  .title.light { color: var(--text-white); }
+  .title .rose-word { color: var(--rose); }
+  .title .blue-word { color: var(--blue); }
+
+  .subtitle {
+    font-size: var(--type-subtitle);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--blue);
+  }
+  .h3 {
+    font-size: var(--type-h3);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text-dark);
+  }
+  .h3.light { color: var(--text-white); }
+  .body {
+    font-size: var(--type-body);
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--text-primary);
+  }
+  .body.light { color: var(--text-light-secondary); }
+  .small {
+    font-size: var(--type-small);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .rose-line { display:block; width: 160px; height: 5px; background: var(--rose); border-radius: 3px; margin: 28px 0 var(--gap-title); }
+  .rose-line.wide { width: 260px; }
+  .blue-line { display:block; width: 160px; height: 5px; background: var(--blue); border-radius: 3px; margin: 28px 0 var(--gap-title); }
+
+  /* ---- Cards & containers ---- */
+  .card {
+    background: var(--bg-white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+    padding: 40px 42px;
+    box-shadow: var(--shadow-card);
+  }
+  .card.rose-accent { border-top: 5px solid var(--rose); }
+  .card.blue-accent { border-top: 5px solid var(--blue); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px;
+    border-radius: 40px;
+    font-size: var(--type-small);
+    font-weight: 700;
+  }
+  .badge.blue { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(4,134,212,0.2); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(236,121,161,0.2); }
+  .badge.green { background: var(--green-soft); color: #2db84d; border: 1px solid rgba(52,199,89,0.2); }
+  .badge.orange { background: var(--orange-soft); color: #e68600; border: 1px solid rgba(255,149,0,0.2); }
+  .badge.filled { background: var(--blue); color: white; }
+  .badge.rose-filled { background: var(--rose); color: white; }
+
+  .num-circle {
+    width: 88px;
+    height: 88px;
+    border-radius: 20px;
+    background: var(--blue);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-blue);
+  }
+  .num-circle.rose { background: var(--rose); box-shadow: var(--shadow-rose); }
+  .num-circle.outline { background: transparent; color: var(--blue); border: 3px solid var(--blue); box-shadow: none; }
+
+  /* Mono code chip */
+  .mono {
+    font-family: var(--mono);
+    font-size: 26px;
+    background: var(--bg-ice);
+    border: 1px solid var(--border);
+    color: var(--blue);
+    border-radius: 10px;
+    padding: 6px 14px;
+  }
+  .code-block {
+    background: var(--bg-deep);
+    color: var(--text-light);
+    border-radius: var(--radius-sm);
+    padding: 32px 36px;
+    font-family: var(--mono);
+    font-size: 24px;
+    line-height: 1.6;
+    box-shadow: var(--shadow-card);
+  }
+  .code-block .cm { color: #7a8ea8; }
+  .code-block .tag { color: var(--rose-bright); }
+  .code-block .attr { color: var(--blue-light); }
+  .code-block .str { color: #9ee493; }
+
+  /* Tables */
+  table.program {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-card);
+    background: white;
+  }
+  table.program th {
+    background: var(--bg-cloud);
+    color: var(--text-dark);
+    text-align: left;
+    padding: 18px 32px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid var(--blue);
+  }
+  table.program td {
+    padding: 14px 32px;
+    font-size: 26px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-light);
+    background: white;
+    font-weight: 500;
+  }
+  table.program tr.practice td { background: rgba(4,134,212,0.04); font-weight: 700; color: var(--text-dark); }
+  table.program tr:last-child td { border-bottom: none; }
+  table.program td.idx { color: var(--blue); font-weight: 800; width: 80px; }
+  table.program td.time { color: var(--text-muted); font-weight: 700; width: 220px; font-family: var(--mono); font-size: 24px; text-align: right; }
+
+  /* 6 steps grid */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .step-card {
+    background: var(--bg-white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+    padding: 36px 38px 38px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+  }
+  .step-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: var(--blue-gradient);
+  }
+  .step-card.rose::before { background: var(--rose-gradient); }
+  .step-card .step-num {
+    font-size: 32px;
+    font-weight: 800;
+    color: white;
+    background: var(--blue);
+    line-height: 1;
+    border-radius: 12px;
+    padding: 8px 18px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+  .step-card.rose .step-num { color: white; background: var(--rose); }
+  .step-card h3 {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .step-card .q {
+    font-size: 24px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    position: relative;
+  }
+
+  /* Flow */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+  }
+  .flow .node {
+    flex: 1;
+    background: white;
+    border: 2px solid var(--border-accent);
+    border-radius: var(--radius-sm);
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+  }
+  .flow .node.active { background: var(--blue-soft); border-color: var(--blue); }
+  .flow .node.rose { background: var(--rose-soft); border-color: var(--rose); }
+  .flow .node .nlabel { font-size: 30px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px; }
+  .flow .node.rose .nlabel { color: var(--rose); }
+  .flow .node .nsub { font-size: 24px; color: var(--text-secondary); }
+  .flow .arrow {
+    display: flex; align-items: center; justify-content: center;
+    width: 60px;
+    color: var(--blue);
+    font-size: 40px;
+    font-weight: 800;
+  }
+
+  /* Workbook style */
+  .workbook {
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .workbook-head {
+    background: var(--bg-ice);
+    padding: 26px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .workbook-head .wt { font-size: 28px; font-weight: 800; color: var(--text-dark); }
+  .workbook-body { padding: 18px 40px 22px; }
+  .wb-field { margin-bottom: 10px; display: flex; align-items: flex-start; gap: 20px; }
+  .wb-field:last-child { margin-bottom: 0; }
+  .wb-field .wb-num {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--blue); color: white;
+    display:flex; align-items:center; justify-content:center; font-size: 24px; font-weight: 800; flex-shrink: 0;
+  }
+  .wb-field .wb-content { flex: 1; }
+  .wb-field .wb-label { font-size: 24px; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .wb-field .wb-q { font-size: 24px; color: var(--text-primary); font-style: italic; line-height: 1.4; }
+
+  /* CTA / big insight */
+  .big-insight {
+    background: linear-gradient(135deg, var(--bg-ice) 0%, rgba(4,134,212,0.06) 100%);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 60px 80px;
+    text-align: center;
+  }
+  .big-insight .it {
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+  .big-insight .it .rose-word { color: var(--rose); }
+  .big-insight .it .blue-word { color: var(--blue); }
+  .big-insight .isub {
+    font-size: 28px;
+    color: var(--text-secondary);
+  }
+
+  /* Mega number */
+  .mega {
+    font-size: var(--type-mega);
+    font-weight: 800;
+    line-height: 0.9;
+    color: var(--blue);
+    letter-spacing: -4px;
+  }
+  .mega.rose { color: var(--rose); }
+
+  /* List bullets */
+  .b-list { list-style: none; }
+  .b-list li {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    padding: 14px 0;
+    font-size: var(--type-body);
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.45;
+  }
+  .b-list li .b { width: 14px; height: 14px; min-width: 14px; border-radius: 50%; background: var(--blue); margin-top: 16px; }
+  .b-list li.rose .b { background: var(--rose); }
+
+  /* Quote card */
+  .quote {
+    border-left: 6px solid var(--blue);
+    padding: 32px 40px;
+    background: var(--bg-ice);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .quote.rose { border-left-color: var(--rose); background: rgba(236,121,161,0.08); }
+  .quote .qt {
+    font-size: 38px;
+    color: var(--text-dark);
+    line-height: 1.4;
+    font-style: italic;
+    font-weight: 500;
+  }
+  .quote .qa { font-size: 24px; color: var(--text-muted); font-weight: 700; margin-top: 16px; }
+
+  /* Practice section header treatment */
+  .practice-hero {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    flex: 1;
+  }
+  .practice-hero .pnum {
+    font-size: 320px;
+    font-weight: 800;
+    line-height: 0.85;
+    color: var(--blue);
+    letter-spacing: -10px;
+  }
+  .practice-hero .pnum.rose { color: var(--rose); }
+
+  /* CTA button mock */
+  .btn-mock {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 24px 56px;
+    border-radius: 60px;
+    background: var(--blue);
+    color: white;
+    font-size: 32px;
+    font-weight: 800;
+    box-shadow: 0 8px 32px var(--blue-glow);
+    letter-spacing: 0.5px;
+  }
+  .btn-mock.rose { background: var(--rose-gradient); box-shadow: 0 8px 32px var(--rose-glow); }
+  .btn-mock.outline { background: transparent; color: var(--blue); border: 3px solid var(--blue); box-shadow: none; }
+
+  /* Footer / corner mark */
+  .corner-mark {
+    position: absolute;
+    bottom: 40px;
+    left: var(--pad-x);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    z-index: 3;
+  }
+  .corner-mark.right { left: auto; right: var(--pad-x); }
+  .corner-mark.light { color: rgba(255,255,255,0.4); }
+
+  /* Spec helper for split layouts */
+  .split2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; flex: 1; }
+  .split2.wide-gap { gap: 80px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ============ 01 TITLE ============ -->
+  <section data-screen-label="01 Титул" class="bg-cta dots">
+    <div class="slide-inner" style="justify-content: center; align-items: center; text-align: center;">
+      <div class="label rose">Воркшоп №3 · Эссенс</div>
+      <h1 style="font-size: var(--type-hero); font-weight: 800; color: var(--text-dark); line-height: 1.0; letter-spacing: -1px; margin-bottom: 24px;">
+        Практикум<br>по <span style="color: var(--blue);">вайбкодингу</span>
+      </h1>
+      <span class="rose-line wide" style="margin: 32px auto 36px;"></span>
+      <div class="small" style="font-size: 32px; color: var(--text-secondary); letter-spacing: 2px; text-transform: uppercase; font-weight: 600;">3 часа · онлайн · Claude</div>
+    </div>
+    <div class="corner-mark">Ирина Клейман · irinakleyman.ru</div>
+    <div class="corner-mark right">24 мая 2026</div>
+  </section>
+
+
+
+  <!-- ============ О СПИКЕРЕ ============ -->
+  <section data-screen-label="02 О спикере" class="bg-essens dots">
+    <div class="slide-inner">
+      <div style="display: grid; grid-template-columns: 540px 1fr; gap: 80px; flex: 1; align-items: center;">
+        <div style="position: relative;">
+          <div style="width: 540px; height: 540px; border-radius: 36px; overflow: hidden; box-shadow: 0 24px 60px rgba(4,134,212,0.18); background: var(--bg-cloud);">
+            <img src="assets/svetlana.jpg" alt="Светлана Цыро" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;">
+          </div>
+          <div style="position: absolute; bottom: -28px; right: -28px; background: var(--rose); color: white; padding: 18px 32px; border-radius: 50px; font-size: 24px; font-weight: 800; letter-spacing: 1px; box-shadow: var(--shadow-rose);">Методолог-вайбкодер</div>
+        </div>
+
+        <div>
+          <div class="label rose">Воркшоп проводит</div>
+          <h2 class="title" style="font-size: 96px; line-height: 1.0; letter-spacing: -1px;">Светлана <span class="blue-word">Цыро</span></h2>
+          <span class="rose-line wide" style="margin: 28px 0 36px;"></span>
+          <p class="body" style="font-size: 30px; color: var(--text-dark); font-weight: 600; margin-bottom: 32px;">Методолог · 14 лет в сфере обучения и развития</p>
+
+          <ul class="b-list" style="font-size: 24px;">
+            <li><span class="b"></span>Корпоративные университеты, зарубежные стартапы, НКО и благотворительные фонды</li>
+            <li><span class="b"></span>С 2020 года работаю с онлайн-проектами (в т.ч. Седа Каспарова, FitStars, Андрей Ланд, с этого года — с Ириной и Михаилом), с экспертами с небольшими запусками и программами, корпоративными тренерами</li>
+            <li><span class="b"></span>Веду собственные программы и курсы</li>
+            <li class="rose"><span class="b"></span>3–10 материалов в неделю с помощью вайбкодинга — осваиваю инструмент с декабря 2025</li>
+          </ul>
+
+          <div class="quote rose" style="margin-top: 32px; padding: 22px 28px;">
+            <div class="qt" style="font-size: 26px; line-height: 1.45;">Первую интерактивную презентацию сделала в 9 классе — через месяц после того, как дома появился компьютер.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 ЧТО ВАС ЖДЁТ ============ -->
+  <section data-screen-label="03 Что вас ждёт" class="bg-essens dots">
+    <div class="slide-inner">
+      <div class="label">Что вас ждёт</div>
+      <h2 class="title">Уйдёте <span class="blue-word">с живым артефактом</span></h2>
+      <span class="rose-line"></span>
+
+      <div class="split2" style="flex: 1; align-items: stretch;">
+        <div class="card" style="padding: 56px 52px; display: flex; flex-direction: column; gap: 24px;">
+          <div class="num-circle">01</div>
+          <h3 class="h3">Сегодня</h3>
+          <p class="body">Не идея и не план — <strong style="color: var(--text-dark);">рабочий документ</strong>, который можно открыть в браузере и показать кому угодно. Кнопки нажимаются, страница выглядит как страница.</p>
+        </div>
+        <div class="card rose-accent" style="padding: 56px 52px; display: flex; flex-direction: column; gap: 24px;">
+          <div class="num-circle rose">02</div>
+          <h3 class="h3">Потом</h3>
+          <p class="body">Вы сможете дорабатывать артефакт сами — или вместе с нами на встрече <span style="color: var(--rose); font-weight: 800;">коворкинга 31 мая</span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 03 ПРОГРАММА ============ -->
+  <section data-screen-label="04 Программа" class="bg-snow">
+    <div class="slide-inner">
+      <div class="label">Программа</div>
+      <h2 class="title">8 блоков · 3 часа</h2>
+      <span class="rose-line"></span>
+
+      <table class="program">
+        <thead>
+          <tr>
+            <th style="width: 80px;">#</th>
+            <th>Блок</th>
+            <th style="text-align: right; width: 220px;">Время</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="idx">1</td><td>Вход: вайбкодинг, 6 шагов, демо, насмотренность</td><td class="time">0:00–0:25</td></tr>
+          <tr><td class="idx">2</td><td>Подготовка: помощник, выбор формата, вайб-бриф</td><td class="time">0:25–0:45</td></tr>
+          <tr class="practice"><td class="idx">3</td><td>Практика 1 · шаги 1–3: для кого, содержание, оформление</td><td class="time">0:45–1:25</td></tr>
+          <tr><td class="idx">4</td><td>Шеринг и три техники итераций</td><td class="time">1:25–1:45</td></tr>
+          <tr class="practice"><td class="idx">5</td><td>Практика 2 · шаги 4–5: интерактивность и данные</td><td class="time">1:45–2:10</td></tr>
+          <tr class="practice"><td class="idx">6</td><td>Практика 3 · шаг 6: картинки и размещение</td><td class="time">2:10–2:30</td></tr>
+          <tr><td class="idx">7</td><td>Шоукейс</td><td class="time">2:30–2:40</td></tr>
+          <tr><td class="idx">8</td><td>Закрытие</td><td class="time">2:40–3:00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ============ 04 ВАЙБКОДИНГ ============ -->
+  <section data-screen-label="05 Вайбкодинг" class="bg-white">
+    <div class="slide-inner">
+      <div class="label">Определение</div>
+      <h2 class="title">Что такое <span class="blue-word">вайбкодинг</span></h2>
+      <span class="rose-line"></span>
+
+      <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; flex: 1; align-items: center;">
+        <div>
+          <p class="body" style="font-size: 38px; line-height: 1.45; color: var(--text-dark); font-weight: 500;">
+            Вы описываете <span style="color: var(--blue); font-weight: 800;">что хотите словами</span> — и получаете <span style="color: var(--blue); font-weight: 800;">рабочий интерактивный html-файл</span>.
+          </p>
+          <p class="body" style="margin-top: 28px; font-size: 30px;">
+            Не текст, а живой артефакт: кнопки нажимаются, данные считаются, страница выглядит как страница.
+          </p>
+        </div>
+
+        <div class="quote rose">
+          <div class="qt" style="font-size: 34px;">«Вайб» — это не случайно. Вы не пишете техзадание. Вы передаёте ощущение. <span style="color: var(--rose); font-weight: 800;">«Сделай тёплый минималистичный трекер привычек»</span> — и Claude сам выбирает цвета, шрифты, структуру.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ============ 05 ЧТО Я ДЕЛАЮ ============ -->
+  <section data-screen-label="06 Что я делаю" class="bg-essens dots">
+    <div class="slide-inner">
+      <div class="label">Примеры</div>
+      <h2 class="title">Что я делаю с <span class="blue-word">вайбкодингом</span></h2>
+      <span class="rose-line"></span>
+
+      <div class="grid-3" style="flex: 1; align-items: stretch;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="badge blue" style="align-self: flex-start;">01</div>
+          <h3 class="h3" style="font-size: 36px;">Конспекты</h3>
+          <p class="body" style="font-size: 26px;">Структурированные материалы для чтения и навигации.</p>
+        </div>
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="badge blue" style="align-self: flex-start;">02</div>
+          <h3 class="h3" style="font-size: 36px;">Воркбуки</h3>
+          <p class="body" style="font-size: 26px;">С полями для ответов и рефлексии.</p>
+        </div>
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="badge blue" style="align-self: flex-start;">03</div>
+          <h3 class="h3" style="font-size: 36px;">Лендинги</h3>
+          <p class="body" style="font-size: 26px;">Страницы о себе или продукте.</p>
+        </div>
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="badge rose" style="align-self: flex-start;">04</div>
+          <h3 class="h3" style="font-size: 36px;">Игры и квизы</h3>
+          <p class="body" style="font-size: 26px;">Простые интерактивные форматы.</p>
+        </div>
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="badge rose" style="align-self: flex-start;">05</div>
+          <h3 class="h3" style="font-size: 36px;">Трекеры</h3>
+          <p class="body" style="font-size: 26px;">Привычки, цели, прогресс.</p>
+        </div>
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="badge rose" style="align-self: flex-start;">06</div>
+          <h3 class="h3" style="font-size: 36px;">Платформы</h3>
+          <p class="body" style="font-size: 26px;">Когда нужна база данных и личные кабинеты.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ ЕЩЁ ПРИМЕРЫ РЕШЕНИЙ ============ -->
+  <section data-screen-label="07 Ещё примеры решений" class="bg-snow">
+    <div class="slide-inner">
+      <div class="label">Ещё примеры</div>
+      <h2 class="title">Что ещё можно <span class="blue-word">вайбкодить</span> под себя</h2>
+      <span class="rose-line"></span>
+
+      <div class="grid-3" style="flex: 1; gap: 22px; align-items: stretch;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="font-size: 40px; line-height: 1;">📄</div>
+            <h3 class="h3" style="font-size: 26px;">Генератор документов</h3>
+          </div>
+          <p class="body" style="font-size: 22px; color: var(--text-dark); font-weight: 600; font-style: italic; line-height: 1.4;">«Счета, акты, договоры — один шаблон, меняются только данные»</p>
+          <div style="font-size: 20px; color: var(--text-secondary); line-height: 1.5;"><strong style="color: var(--text-dark);">Боль:</strong> один и тот же документ переделывается руками — имя, сумма, дата.</div>
+          <div style="font-size: 20px; color: var(--text-secondary); line-height: 1.5;"><strong style="color: var(--blue);">Решение:</strong> форма → заполнил поля → получил готовый текст.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px;">
+            <span class="badge blue" style="font-size: 18px; padding: 5px 14px;">документы</span>
+            <span class="badge rose" style="font-size: 18px; padding: 5px 14px;">фрилансеры</span>
+          </div>
+        </div>
+
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="font-size: 40px; line-height: 1;">🗂</div>
+            <h3 class="h3" style="font-size: 26px;">Мини-CRM под себя</h3>
+          </div>
+          <p class="body" style="font-size: 22px; color: var(--text-dark); font-weight: 600; font-style: italic; line-height: 1.4;">«Кто написал, какой статус, кому напомнить — только нужное»</p>
+          <div style="font-size: 20px; color: var(--text-secondary); line-height: 1.5;"><strong style="color: var(--text-dark);">Боль:</strong> большие CRM сложны для небольшого бизнеса, таблицы неудобны.</div>
+          <div style="font-size: 20px; color: var(--text-secondary); line-height: 1.5;"><strong style="color: var(--blue);">Решение:</strong> только нужные статусы — заявка, оплата, консультация, завершено.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px;">
+            <span class="badge blue" style="font-size: 18px; padding: 5px 14px;">малый бизнес</span>
+            <span class="badge rose" style="font-size: 18px; padding: 5px 14px;">прототип</span>
+          </div>
+        </div>
+
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="font-size: 40px; line-height: 1;">❓</div>
+            <h3 class="h3" style="font-size: 26px;">Квиз для подбора продукта</h3>
+          </div>
+          <p class="body" style="font-size: 22px; color: var(--text-dark); font-weight: 600; font-style: italic; line-height: 1.4;">«Клиент не понимает что ему подходит — уходит без покупки»</p>
+          <div style="font-size: 20px; color: var(--text-secondary); line-height: 1.5;"><strong style="color: var(--text-dark);">Боль:</strong> несколько форматов работы → клиент теряется и уходит.</div>
+          <div style="font-size: 20px; color: var(--text-secondary); line-height: 1.5;"><strong style="color: var(--blue);">Решение:</strong> вопросы → рекомендация какого формата. Встраивается на сайт.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px;">
+            <span class="badge blue" style="font-size: 18px; padding: 5px 14px;">конверсия</span>
+            <span class="badge rose" style="font-size: 18px; padding: 5px 14px;">сайт</span>
+          </div>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="font-size: 40px; line-height: 1;">📋</div>
+            <h3 class="h3" style="font-size: 26px;">Форма еженедельного отчёта</h3>
+          </div>
+          <p class="body" style="font-size: 22px; color: var(--text-dark); font-weight: 600; font-style: italic; line-height: 1.4;">«Каждый раз разный — сегодня много текста, завтра нет выводов»</p>
+          <div style="font-size: 20px; color: var(--text-secondary); line-height: 1.5;"><strong style="color: var(--text-dark);">Боль:</strong> сотрудник присылает отчёт в разном формате, постоянно переделывает.</div>
+          <div style="font-size: 20px; color: var(--text-secondary); line-height: 1.5;"><strong style="color: var(--rose);">Решение:</strong> форма с полями → собирается отчёт в нужной структуре.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px;">
+            <span class="badge blue" style="font-size: 18px; padding: 5px 14px;">команда</span>
+            <span class="badge rose" style="font-size: 18px; padding: 5px 14px;">стандарты</span>
+          </div>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="font-size: 40px; line-height: 1;">🧮</div>
+            <h3 class="h3" style="font-size: 26px;">Калькулятор стоимости услуг</h3>
+          </div>
+          <p class="body" style="font-size: 22px; color: var(--text-dark); font-weight: 600; font-style: italic; line-height: 1.4;">«Клиент спрашивает цену — вы каждый раз считаете вручную»</p>
+          <div style="font-size: 20px; color: var(--text-secondary); line-height: 1.5;"><strong style="color: var(--text-dark);">Боль:</strong> каждый раз прикидывать формат, объём, опции, сроки. Однотипные переписки.</div>
+          <div style="font-size: 20px; color: var(--text-secondary); line-height: 1.5;"><strong style="color: var(--rose);">Решение:</strong> клиент выбирает формат и опции → видит стоимость с объяснением.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px;">
+            <span class="badge blue" style="font-size: 18px; padding: 5px 14px;">эксперты</span>
+            <span class="badge rose" style="font-size: 18px; padding: 5px 14px;">экономия времени</span>
+          </div>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 32px 34px; background: linear-gradient(135deg, var(--bg-ice) 0%, rgba(236,121,161,0.08) 100%); border: 2px solid var(--border-accent);">
+          <div style="font-size: 48px; line-height: 1;">💡</div>
+          <div style="font-size: 22px; font-weight: 800; color: var(--rose); text-transform: uppercase; letter-spacing: 2px;">Помогает принцип</div>
+          <p class="body" style="font-size: 26px; color: var(--text-dark); font-weight: 600; line-height: 1.35;">«Наличие моего решения <span style="color: var(--blue);">облегчит мне жизнь</span> или нет?»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 06 ЛОВУШКА СВОБОДЫ ============ -->
+  <section data-screen-label="08 Ловушка свободы" class="bg-cloud-soft dots">
+    <div class="slide-inner" style="justify-content: center;">
+      <div style="text-align: center; max-width: 1500px; margin: 0 auto;">
+        <div class="label rose" style="text-align: center;">Ловушка свободы</div>
+        <h2 class="title" style="font-size: 78px; line-height: 1.1;">
+          Свобода без структуры — это <span class="rose-word">застревание</span>
+        </h2>
+        <span class="rose-line wide" style="margin: 40px auto;"></span>
+        <p class="body" style="font-size: 36px; max-width: 1300px; margin: 0 auto; color: var(--text-dark); font-weight: 500;">
+          Если не понимать, из чего состоит то, что вы строите — будете блуждать и не знать, куда двигаться.
+        </p>
+        <p class="body" style="font-size: 32px; margin-top: 32px; color: var(--blue); font-weight: 800;">Именно здесь помогают 6 шагов →</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 06 6 ШАГОВ ============ -->
+  <section data-screen-label="09 шагов" class="bg-snow">
+    <div class="slide-inner">
+      <div class="label">Каркас продукта</div>
+      <h2 class="title">6 шагов создания продукта</h2>
+      <span class="rose-line"></span>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>Для кого и зачем</h3>
+          <p class="q">Кто пользователь и что он должен сделать?</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>Содержание</h3>
+          <p class="q">Что именно внутри — тексты, данные, вопросы?</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>Оформление</h3>
+          <p class="q">Как это выглядит и ощущается?</p>
+        </div>
+        <div class="step-card rose">
+          <span class="step-num">4</span>
+          <h3>Интерактивность</h3>
+          <p class="q">Что пользователь делает, а не только смотрит?</p>
+        </div>
+        <div class="step-card rose">
+          <span class="step-num">5</span>
+          <h3>Данные</h3>
+          <p class="q">Нужно ли что-то сохранять и где?</p>
+        </div>
+        <div class="step-card rose">
+          <span class="step-num">6</span>
+          <h3>Размещение</h3>
+          <p class="q">Кто и как откроет это?</p>
+        </div>
+      </div>
+
+      <p class="body" style="margin-top: 36px; font-size: 26px; text-align: center; color: var(--text-dark); font-weight: 500; max-width: 1500px; margin-left: auto; margin-right: auto; line-height: 1.5;">Эти шаги — те вопросы, на которые нам нужно ответить, чтобы качественно поставить задачу. Сегодня мы пройдём поэтапно по всем из них, и я поделюсь нюансами каждого.</p>
+    </div>
+  </section>
+
+
+  <!-- ============ 07 ДЕМО ============ -->
+  <section data-screen-label="10 Демо" class="bg-white">
+    <div class="slide-inner">
+      <div class="label">Живая демонстрация</div>
+      <h2 class="title">Один промпт — рабочий артефакт</h2>
+      <span class="rose-line"></span>
+
+      <div class="flow" style="margin-bottom: 48px;">
+        <div class="node active">
+          <div class="nlabel">Промпт</div>
+          <div class="nsub">Одно предложение</div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="nlabel">Артефакт</div>
+          <div class="nsub">Живая страница</div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="nlabel">Код</div>
+          <div class="nsub">HTML / CSS / JS</div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node rose">
+          <div class="nlabel">Размещение</div>
+          <div class="nsub">В мир</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap: 40px;">
+        <div class="quote">
+          <div class="qt" style="font-size: 32px;">«Сделай интерактивный чеклист для утреннего ритуала: 5 привычек, прогресс-бар вверху, минималистичный тёплый дизайн»</div>
+          <div class="qa">— Промпт</div>
+        </div>
+        <div class="code-block">
+          <div><span class="cm">&lt;!-- 1 предложение → --&gt;</span></div>
+          <div><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"checklist"</span><span class="tag">&gt;</span></div>
+          <div style="padding-left: 28px;"><span class="tag">&lt;progress</span> <span class="attr">value</span>=<span class="str">"3"</span> <span class="attr">max</span>=<span class="str">"5"</span><span class="tag">/&gt;</span></div>
+          <div style="padding-left: 28px;"><span class="tag">&lt;ul&gt;</span> <span class="cm">… 5 привычек …</span> <span class="tag">&lt;/ul&gt;</span></div>
+          <div><span class="tag">&lt;/div&gt;</span></div>
+          <div style="margin-top: 12px; color: var(--rose-bright); font-weight: 700;">Вы это не писали. И не должны были.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 09 НАСМОТРЕННОСТЬ ============ -->
+  <section data-screen-label="11 Насмотренность" class="bg-snow">
+    <div class="slide-inner">
+      <div class="label">Насмотренность</div>
+      <h2 class="title">Развиваем <span class="blue-word">насмотренность</span></h2>
+      <span class="rose-line"></span>
+
+      <p class="body" style="font-size: 28px; max-width: 1600px; margin-bottom: 36px; color: var(--text-dark); font-weight: 500;">
+        Важно тренировать глаз: <strong>размещение материалов, структура, компоновка, интерактивные элементы</strong>. Давайте разберём на трёх примерах.
+      </p>
+
+      <div class="grid-3" style="flex: 1; align-items: stretch;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="badge blue" style="align-self: flex-start;">Пример 1</div>
+          <h3 class="h3" style="font-size: 34px;">Конспект<br>нашего воркшопа</h3>
+          <p class="body" style="font-size: 24px;">Иерархия, выделения, блоки определений, итог в конце.</p>
+        </div>
+
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="badge blue" style="align-self: flex-start;">Пример 2</div>
+          <h3 class="h3" style="font-size: 34px;">Воркбук<br>Кинетического интеллекта</h3>
+          <p class="body" style="font-size: 24px;">Вопросы-приглашения, пространство для ответа, поддерживающий тон.</p>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="badge rose" style="align-self: flex-start;">Пример 3</div>
+          <h3 class="h3" style="font-size: 34px;">Трекер привычек<br>для моей дочери</h3>
+          <p class="body" style="font-size: 24px;">Простое главное действие, мгновенная обратная связь, прогресс.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 09 ПОМОЩНИК ============ -->
+  <section data-screen-label="12 Помощник" class="bg-cloud-soft">
+    <div class="slide-inner">
+      <div class="label">Подготовка</div>
+      <h2 class="title">Помощник-наставник в Claude</h2>
+      <span class="rose-line"></span>
+
+      <p class="body" style="font-size: 30px; max-width: 1400px; margin-bottom: 36px;">Проект, который знает 6 шагов, задаёт правильные вопросы и подсказывает максимально просто. Останется с вами и после практикума.</p>
+
+      <div class="grid-2" style="gap: 32px; flex: 1; align-items: stretch;">
+        <div class="card" style="padding: 36px 40px;">
+          <div class="badge filled" style="margin-bottom: 18px;">Шаги настройки</div>
+          <ul class="b-list" style="font-size: 26px;">
+            <li><span class="b" style="background: var(--blue);"></span>Создать новый Проект в Claude</li>
+            <li><span class="b" style="background: var(--blue);"></span>Назвать «Мой вайбкодинг»</li>
+            <li><span class="b" style="background: var(--blue);"></span>Вставить системную инструкцию в настройках</li>
+            <li><span class="b" style="background: var(--blue);"></span>Загрузить все инструкции и файлы</li>
+            <li><span class="b" style="background: var(--blue);"></span>Готово — это ваш личный помощник</li>
+          </ul>
+        </div>
+
+        <div class="card rose-accent" style="padding: 36px 40px;">
+          <div class="badge rose" style="margin-bottom: 18px;">Что загрузить</div>
+          <ul class="b-list" style="font-size: 26px;">
+            <li class="rose"><span class="b"></span><span class="mono" style="font-size: 24px;">instruction-assistant-role.md</span></li>
+            <li class="rose"><span class="b"></span><span class="mono" style="font-size: 24px;">instruction-landing.md</span></li>
+            <li class="rose"><span class="b"></span><span class="mono" style="font-size: 24px;">instruction-notes-guide-workbook.md</span></li>
+            <li class="rose"><span class="b"></span><span class="mono" style="font-size: 24px;">instruction-tracker.md</span></li>
+            <li class="rose"><span class="b"></span><span class="mono" style="font-size: 24px;">instruction-games.md</span> · <span class="mono" style="font-size: 24px;">instruction-images.md</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 10 ВЫБОР ФОРМАТА ============ -->
+  <section data-screen-label="13 Выбор формата" class="bg-white">
+    <div class="slide-inner">
+      <div class="label">Ответьте в чате</div>
+      <h2 class="title">Выберите один формат</h2>
+      <span class="rose-line"></span>
+
+      <div class="grid-2" style="gap: 28px; flex: 1; align-items: stretch;">
+        <div class="card blue-accent" style="display: flex; gap: 28px; align-items: center;">
+          <div class="num-circle">1</div>
+          <div>
+            <h3 class="h3" style="margin-bottom: 8px;">Лендинг</h3>
+            <p class="body" style="font-size: 26px;">Страница о вас или продукте</p>
+          </div>
+        </div>
+        <div class="card blue-accent" style="display: flex; gap: 28px; align-items: center;">
+          <div class="num-circle">2</div>
+          <div>
+            <h3 class="h3" style="margin-bottom: 8px;">Конспект · гайд · воркбук</h3>
+            <p class="body" style="font-size: 26px;">Из ваших знаний</p>
+          </div>
+        </div>
+        <div class="card rose-accent" style="display: flex; gap: 28px; align-items: center;">
+          <div class="num-circle rose">3</div>
+          <div>
+            <h3 class="h3" style="margin-bottom: 8px;">Трекер</h3>
+            <p class="body" style="font-size: 26px;">Привычки, цели, прогресс</p>
+          </div>
+        </div>
+        <div class="card rose-accent" style="display: flex; gap: 28px; align-items: center;">
+          <div class="num-circle rose">4</div>
+          <div>
+            <h3 class="h3" style="margin-bottom: 8px;">Игра или квиз</h3>
+            <p class="body" style="font-size: 26px;">Простой интерактивный инструмент</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 11 ВАЙБ-БРИФ ============ -->
+  <section data-screen-label="14 Вайб-бриф" class="bg-cloud-soft">
+    <div class="slide-inner">
+      <div class="label">Структура брифа · промпта</div>
+      <h2 class="title">Вайб-бриф · 6 вопросов по 6 шагам</h2>
+      <span class="rose-line"></span>
+
+      <p class="body" style="font-size: 24px; max-width: 1600px; margin-bottom: 20px; color: var(--text-dark); font-weight: 500;">
+        Это структура брифа и промпта, которую вы потом сможете задавать полностью. Сегодня же мы пройдём её <strong style="color: var(--blue);">итерациями вместе</strong>.
+      </p>
+
+      <div class="workbook" style="flex: 1;">
+        <div class="workbook-head">
+          <div class="wt">Мой вайб-бриф</div>
+          <div class="badge rose-filled">До промпта</div>
+        </div>
+        <div class="workbook-body" style="padding: 28px 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px;">
+          <div class="wb-field" style="margin-bottom: 0;">
+            <div class="wb-num">1</div>
+            <div class="wb-content">
+              <div class="wb-label">Для кого и зачем</div>
+              <div class="wb-q">Конкретный человек — кто откроет это и что должен сделать?</div>
+            </div>
+          </div>
+          <div class="wb-field" style="margin-bottom: 0;">
+            <div class="wb-num" style="background: var(--rose);">4</div>
+            <div class="wb-content">
+              <div class="wb-label" style="color: var(--rose);">Интерактивность</div>
+              <div class="wb-q">Одно главное действие пользователя — что он делает?</div>
+            </div>
+          </div>
+          <div class="wb-field" style="margin-bottom: 0;">
+            <div class="wb-num">2</div>
+            <div class="wb-content">
+              <div class="wb-label">Содержание</div>
+              <div class="wb-q">Что внутри — тексты, данные, вопросы? Опиши одним предложением, как другу.</div>
+            </div>
+          </div>
+          <div class="wb-field" style="margin-bottom: 0;">
+            <div class="wb-num" style="background: var(--rose);">5</div>
+            <div class="wb-content">
+              <div class="wb-label" style="color: var(--rose);">Данные</div>
+              <div class="wb-q">Закроет вкладку — что должно остаться? (Часто: «ничего» — это ок.)</div>
+            </div>
+          </div>
+          <div class="wb-field" style="margin-bottom: 0;">
+            <div class="wb-num">3</div>
+            <div class="wb-content">
+              <div class="wb-label">Оформление</div>
+              <div class="wb-q">Опиши словами: тон, стиль, настроение. Или прикрепи дизайн-кит.</div>
+            </div>
+          </div>
+          <div class="wb-field" style="margin-bottom: 0;">
+            <div class="wb-num" style="background: var(--rose);">6</div>
+            <div class="wb-content">
+              <div class="wb-label" style="color: var(--rose);">Размещение</div>
+              <div class="wb-q">Кто откроет это и как — ссылкой, файлом, на сайте?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+
+  <!-- ============ 13 ЭТАП 1 ВОПРОСЫ 1-3 ============ -->
+  <section data-screen-label="15 Этап 1 · вопросы 1-3" class="bg-essens dots">
+    <div class="slide-inner">
+      <div class="label">Этап 1</div>
+      <h2 class="title">Отвечаем на <span class="blue-word">вопросы 1 — 3</span></h2>
+      <span class="rose-line"></span>
+
+      <ul class="b-list" style="font-size: 26px; margin-bottom: 28px;">
+        <li><span class="b"></span><strong style="color: var(--text-dark);">Для кого и зачем —</strong>&nbsp;кто пользователь и что он должен сделать?</li>
+        <li><span class="b"></span><strong style="color: var(--text-dark);">Содержание —</strong>&nbsp;что именно внутри: тексты, данные, вопросы?</li>
+        <li><span class="b"></span><strong style="color: var(--text-dark);">Оформление —</strong>&nbsp;как выглядит и ощущается? С каких устройств открывают? Какого размера?</li>
+      </ul>
+
+      <div class="grid-4" style="flex: 1; align-items: stretch; gap: 22px;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 10px; padding: 24px 24px;"><div class="badge blue" style="align-self: flex-start; font-size: 24px; padding: 6px 16px;">Лендинг</div>
+          <ul style="list-style: none; font-size: 24px; color: var(--text-primary); line-height: 1.4;">
+            <li style="padding: 5px 0;"><strong style="color: var(--blue);">1.</strong>&nbsp;Потенциальный клиент — оставить заявку</li>
+            <li style="padding: 5px 0;"><strong style="color: var(--blue);">2.</strong>&nbsp;Оффер, выгоды, кейсы, форма</li>
+            <li style="padding: 5px 0;"><strong style="color: var(--blue);">3.</strong>&nbsp;Современно, доверительно, чисто. Открывают с телефона и десктопа</li>
+          </ul>
+        </div>
+
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 10px; padding: 24px 24px;"><div class="badge blue" style="align-self: flex-start; font-size: 24px; padding: 6px 16px;">Воркбук</div>
+          <ul style="list-style: none; font-size: 24px; color: var(--text-primary); line-height: 1.4;">
+            <li style="padding: 5px 0;"><strong style="color: var(--blue);">1.</strong>&nbsp;Участник практики — записать ответы</li>
+            <li style="padding: 5px 0;"><strong style="color: var(--blue);">2.</strong>&nbsp;Теория, задания, поля для ответов</li>
+            <li style="padding: 5px 0;"><strong style="color: var(--blue);">3.</strong>&nbsp;Тёплый, поддерживающий, бережный. Чаще с десктопа — заполнять</li>
+          </ul>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 10px; padding: 24px 24px;"><div class="badge rose" style="align-self: flex-start; font-size: 24px; padding: 6px 16px;">Трекер</div>
+          <ul style="list-style: none; font-size: 24px; color: var(--text-primary); line-height: 1.4;">
+            <li style="padding: 5px 0;"><strong style="color: var(--rose);">1.</strong>&nbsp;Я сам — отмечать привычки каждый день</li>
+            <li style="padding: 5px 0;"><strong style="color: var(--rose);">2.</strong>&nbsp;Список привычек, прогресс, серии</li>
+            <li style="padding: 5px 0;"><strong style="color: var(--rose);">3.</strong>&nbsp;Минималистично, тепло, наглядно. Открывают с телефона</li>
+          </ul>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 10px; padding: 24px 24px;"><div class="badge rose" style="align-self: flex-start; font-size: 24px; padding: 6px 16px;">Игра / квиз</div>
+          <ul style="list-style: none; font-size: 24px; color: var(--text-primary); line-height: 1.4;">
+            <li style="padding: 5px 0;"><strong style="color: var(--rose);">1.</strong>&nbsp;Друг или подписчик — пройти и узнать результат</li>
+            <li style="padding: 5px 0;"><strong style="color: var(--rose);">2.</strong>&nbsp;Вопросы, варианты, итог</li>
+            <li style="padding: 5px 0;"><strong style="color: var(--rose);">3.</strong>&nbsp;Игриво, легко, ярко. С телефона</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 14 ПРАКТИКА 1 ============ -->
+  <section data-screen-label="16 Практика 1" class="bg-essens dots">
+    <div class="slide-inner">
+      <div class="label rose">Практика · самостоятельная работа</div>
+      <h2 class="title">Практика 1</h2>
+      <span class="rose-line"></span>
+
+      <div class="practice-hero">
+        <div class="pnum">1</div>
+        <div style="flex: 1;">
+          <h3 class="h3" style="font-size: 46px; margin-bottom: 28px;">Шаги 1 — 2 — 3</h3>
+          <div style="margin-bottom: 28px;">
+            <ul class="b-list" style="font-size: 26px;">
+              <li><span class="b" style="background: var(--blue);"></span><strong style="color: var(--text-dark);">Для кого и зачем —</strong>&nbsp;кто пользователь и что он должен сделать?</li>
+              <li><span class="b" style="background: var(--blue);"></span><strong style="color: var(--text-dark);">Содержание —</strong>&nbsp;что именно внутри: тексты, данные, вопросы?</li>
+              <li><span class="b" style="background: var(--blue);"></span><strong style="color: var(--text-dark);">Оформление —</strong>&nbsp;как выглядит и ощущается? С каких устройств будут открывать файл? Какого размера он нужен?</li>
+            </ul>
+          </div>
+
+          <div class="card" style="background: white; padding: 30px 38px; font-family: var(--mono); font-size: 24px; color: var(--text-dark); border-left: 5px solid var(--blue); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
+            <div style="color: var(--text-secondary); margin-bottom: 10px;">// первый промпт</div>
+            Помоги мне сделать [формат] по инструкции в проекте.<br>
+            <span style="color: var(--blue);">Мой бриф:</span><br>
+            — Для кого: ...<br>
+            — Что делает: ...<br>
+            — Тон: ...<br>
+            — Ограничение: ...
+          </div>
+
+          <p class="small" style="margin-top: 28px; font-size: 26px; font-weight: 700; color: var(--blue);">Цель: получить что-то живое — выглядит как нужно и устроено как нужно.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <!-- ============ СУПЕР-ПРОМПТЫ · ПРАКТИКА 1 ============ -->
+  <section data-screen-label="17 Супер-промпты · Практика 1" class="bg-cloud-soft dots">
+    <div class="slide-inner">
+      <div class="label rose">Супер-промпты · Практика 1</div>
+      <h2 class="title">Взгляд первого пользователя · <span class="blue-word">UX-аудит</span></h2>
+      <span class="rose-line"></span>
+
+      <div class="grid-2" style="flex: 1; gap: 28px; align-items: stretch;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 14px; padding: 30px 32px;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="font-size: 48px; line-height: 1;">🔍</div>
+            <h3 class="h3" style="font-size: 28px;">Структурный критик</h3>
+          </div>
+          <p class="body" style="font-size: 22px; color: var(--text-secondary); line-height: 1.45;">Сразу после генерации — Claude в роли придирчивого незнакомца ищет слабые места.</p>
+          <div class="code-block" style="font-size: 17px; line-height: 1.55; padding: 20px 22px; flex: 1;"><span style="color: var(--rose-bright);">Ты — целевой пользователь</span>
+<span style="color: var(--text-secondary);">(например: эксперт-психолог,</span>
+<span style="color: var(--text-secondary);">видит страницу впервые).</span>
+
+Честно ответь:
+<span style="color: var(--blue-light);">1.</span> Что поняла за 5 секунд?
+<span style="color: var(--blue-light);">2.</span> Что осталось непонятным?
+<span style="color: var(--blue-light);">3.</span> Что вызвало сомнение?
+<span style="color: var(--blue-light);">4.</span> Что хотела найти, но не нашла?
+<span style="color: var(--blue-light);">5.</span> Нажала бы на кнопку — почему?
+
+<span style="color: var(--rose-bright);">Не хвали — ищи слабые места.</span></div>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 14px; padding: 30px 32px;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="font-size: 48px; line-height: 1;">🪞</div>
+            <h3 class="h3" style="font-size: 28px;">UX-аудит по 5 критериям</h3>
+          </div>
+          <p class="body" style="font-size: 22px; color: var(--text-secondary); line-height: 1.45;">Структурная оценка с баллами и тремя приоритетными правками в конце.</p>
+          <div class="code-block" style="font-size: 17px; line-height: 1.55; padding: 20px 22px; flex: 1;"><span style="color: var(--rose-bright);">Проведи UX-аудит. Представь,</span>
+<span style="color: var(--rose-bright);">что ты — [целевой пользователь].</span>
+
+Оцени по 5 критериям:
+<span style="color: var(--blue-light);">1. Ясность</span> — понятно с 1-го экрана?
+<span style="color: var(--blue-light);">2. Доверие</span> — что отталкивает?
+<span style="color: var(--blue-light);">3. Действие</span> — кнопка очевидна?
+<span style="color: var(--blue-light);">4. Читаемость</span> — на телефоне?
+<span style="color: var(--blue-light);">5. Ощущение</span> — тон совпадает?
+
+Каждый: оценка 1–5, что не так, как исправить.
+<span style="color: var(--rose-bright);">В конце: 3 правки с макс. эффектом.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 14 ПРОВЕРКА ============ -->
+  <section data-screen-label="18 Проверка результата" class="bg-snow">
+    <div class="slide-inner">
+      <div class="label">После первой итерации</div>
+      <h2 class="title">Три способа <span class="blue-word">проверить и уточнить</span> результат</h2>
+      <span class="rose-line"></span>
+
+      <p class="body" style="font-size: 26px; max-width: 1600px; margin-bottom: 32px; color: var(--text-dark); font-weight: 500;">
+        Когда Claude вернул первую версию — не спешите править. Сначала задайте себе три вопроса.
+      </p>
+
+      <div class="grid-3" style="flex: 1; align-items: stretch;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <div class="num-circle">1</div>
+            <div class="badge blue">Шаг 1</div>
+          </div>
+          <h3 class="h3" style="font-size: 32px;">Попадает ли в цель пользователя?</h3>
+          <p class="body" style="font-size: 24px;">Тот ли это человек, который откроет? И сможет ли он сделать то, ради чего пришёл?</p>
+        </div>
+
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <div class="num-circle">2</div>
+            <div class="badge blue">Шаг 2</div>
+          </div>
+          <h3 class="h3" style="font-size: 32px;">Структура читается, содержание понятно?</h3>
+          <p class="body" style="font-size: 24px;">Понятно ли с первого взгляда, что где. Не пропущено ли главное, нет ли лишнего.</p>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <div class="num-circle rose">3</div>
+            <div class="badge rose">Шаг 3</div>
+          </div>
+          <h3 class="h3" style="font-size: 32px;">Оформление соответствует пожеланиям?</h3>
+          <p class="body" style="font-size: 24px;">Тон, стиль, ощущение — то, что вы хотели передать? Или артефакт «не тот»?</p>
+        </div>
+      </div>
+
+      <p class="small" style="margin-top: 28px; font-size: 24px; text-align: center; color: var(--text-secondary); font-style: italic;">Если на любой ответ «нет» — это и есть тема для следующей итерации.</p>
+    </div>
+  </section>
+
+
+  
+
+  <!-- ============ 15 ВИДЫ ИНТЕРАКТИВОВ ============ -->
+  <section data-screen-label="19 Виды интерактивов" class="bg-cloud-soft dots">
+    <div class="slide-inner">
+      <div class="label">Этап 2 · вопросы 4 — 5</div>
+      <h2 class="title" style="font-size: 64px; line-height: 1.1;">Виды <span class="blue-word">интерактивов</span> и&nbsp;<span class="rose-word">сохранения данных</span></h2>
+      <span class="rose-line"></span>
+
+      <div class="grid-2" style="flex: 1; align-items: stretch; gap: 40px;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 16px; padding: 48px;">
+          <div class="badge blue" style="align-self: flex-start;">Интерактивы</div>
+          <h3 class="h3" style="font-size: 36px;">Что пользователь делает</h3>
+          <ul class="b-list" style="font-size: 24px;">
+            <li><span class="b" style="background: var(--blue);"></span>Заполняет ответ в поле</li>
+            <li><span class="b" style="background: var(--blue);"></span>Двигает шкалу</li>
+            <li><span class="b" style="background: var(--blue);"></span>Заполняет форму для оплаты</li>
+            <li><span class="b" style="background: var(--blue);"></span>Открывает / листает блоки</li>
+            <li><span class="b" style="background: var(--blue);"></span>Нажимает чек-боксы</li>
+            <li><span class="b" style="background: var(--blue);"></span>Видит прогресс или двигающиеся элементы</li>
+            <li><span class="b" style="background: var(--blue);"></span>Кликает по кнопке перехода</li>
+            <li><span class="b" style="background: var(--blue);"></span>Открывает вкладку</li>
+          </ul>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 16px; padding: 48px;">
+          <div class="badge rose" style="align-self: flex-start;">Сохранение данных</div>
+          <h3 class="h3" style="font-size: 36px;">Где живут данные</h3>
+          <ul class="b-list" style="font-size: 22px;">
+            <li class="rose"><span class="b"></span>Хранится только пока работаете в документе</li>
+            <li class="rose"><span class="b"></span>Сохранить в буфер обмена (по кнопке)</li>
+            <li class="rose"><span class="b"></span>Скачать ответы в каком-то формате</li>
+            <li class="rose"><span class="b"></span>Отправляется в Google-таблицу <span style="color: var(--text-muted); font-style: italic;">(требует настройки web-hook)</span></li>
+            <li class="rose"><span class="b"></span>Сохраняется в базе данных и личном кабинете <span style="color: var(--text-muted); font-style: italic;">(требует настройки и подключения базы)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 16 ПРАКТИКА 2 ============ -->
+  <section data-screen-label="20 Практика 2" class="bg-essens dots">
+    <div class="slide-inner">
+      <div class="label rose">Практика · самостоятельная работа</div>
+      <h2 class="title">Практика 2</h2>
+      <span class="rose-line"></span>
+
+      <div class="practice-hero">
+        <div class="pnum rose">2</div>
+        <div style="flex: 1;">
+          <h3 class="h3" style="font-size: 42px; margin-bottom: 22px;">Шаги 4 — 5</h3>
+          <ul class="b-list" style="font-size: 26px; margin-bottom: 28px;">
+            <li><span class="b" style="background: var(--blue);"></span><strong style="color: var(--text-dark);">Интерактивность —</strong>&nbsp;что пользователь делает, а не только смотрит?</li>
+            <li class="rose"><span class="b"></span><strong style="color: var(--text-dark);">Данные —</strong>&nbsp;нужно ли что-то сохранять и где?</li>
+          </ul>
+
+          <div class="grid-2" style="gap: 24px;">
+            <div class="card" style="padding: 28px 32px;">
+              <div class="badge blue" style="margin-bottom: 12px;">Интерактивность</div>
+              <p class="body" style="font-size: 26px;">Опишите конкретно: пользователь нажимает <span class="mono" style="font-size: 24px;">X</span> — происходит <span class="mono" style="font-size: 24px;">Y</span>. <br><br><strong style="color: var(--text-dark);">Одно главное действие.</strong> Остальное — потом.</p>
+            </div>
+            <div class="card rose-accent" style="padding: 28px 32px;">
+              <div class="badge rose" style="margin-bottom: 12px;">Данные</div>
+              <p class="body" style="font-size: 26px;">Закроете вкладку и откроете завтра — должно что-то остаться?<br><br><strong style="color: var(--rose);">Трекер — да. Лендинг — нет.</strong> Если нет — пропускайте шаг 5.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <!-- ============ СУПЕР-ПРОМПТЫ · ПРАКТИКА 2 ============ -->
+  <section data-screen-label="21 Супер-промпты · Практика 2" class="bg-cloud-soft dots">
+    <div class="slide-inner">
+      <div class="label rose">Супер-промпты · Практика 2</div>
+      <h2 class="title">Интерактивность и <span class="rose-word">жизнь</span></h2>
+      <span class="rose-line"></span>
+
+      <div class="grid-2" style="flex: 1; gap: 28px; align-items: stretch;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 14px; padding: 30px 32px;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="font-size: 48px; line-height: 1;">⚡</div>
+            <h3 class="h3" style="font-size: 28px;">Предложи варианты интерактива</h3>
+          </div>
+          <p class="body" style="font-size: 22px; color: var(--text-secondary); line-height: 1.45;">Описываете, что должен делать пользователь — Claude сам решает, какие варианты предложить.</p>
+          <div class="code-block" style="font-size: 17px; line-height: 1.55; padding: 20px 22px; flex: 1;"><span style="color: var(--rose-bright);">Я хочу, чтобы пользователь мог</span>
+<span style="color: var(--rose-bright);">[действие одним предложением].</span>
+<span style="color: var(--text-secondary);">Тип артефакта: [лендинг / трекер /</span>
+<span style="color: var(--text-secondary);">воркбук / гайд].</span>
+
+Предложи несколько вариантов реализации —
+сам реши, сколько вариантов нужно и какие.
+От простого до продвинутого.
+
+Для каждого варианта:
+<span style="color: var(--blue-light);">—</span> как работает с точки зрения пользователя
+<span style="color: var(--blue-light);">—</span> что станет лучше, чем у обычного текста
+<span style="color: var(--blue-light);">—</span> плюсы и минусы
+<span style="color: var(--blue-light);">—</span> мини-демо рабочим HTML
+
+<span style="color: var(--rose-bright);">Если идея неудачная — скажи прямо,</span>
+<span style="color: var(--rose-bright);">не предлагай ради количества.</span></div>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 14px; padding: 30px 32px;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="font-size: 48px; line-height: 1;">🌬</div>
+            <h3 class="h3" style="font-size: 28px;">Оживи и добавь микроанимации</h3>
+          </div>
+          <p class="body" style="font-size: 22px; color: var(--text-secondary); line-height: 1.45;">Claude сам выбирает, что оживить и какие движения добавить — без жёсткого списка.</p>
+          <div class="code-block" style="font-size: 17px; line-height: 1.55; padding: 20px 22px; flex: 1;"><span style="color: var(--rose-bright);">Сделай страницу живой и тактильной.</span>
+<span style="color: var(--rose-bright);">Только CSS, без JS-библиотек.</span>
+
+Сам реши:
+<span style="color: var(--blue-light);">—</span> какие текстовые блоки оживить
+<span style="color: var(--blue-light);">    </span><span style="color: var(--text-secondary);">(аккордеон, табы, карточки — что подходит</span>
+<span style="color: var(--blue-light);">    </span><span style="color: var(--text-secondary);">содержанию, не всё подряд)</span>
+<span style="color: var(--blue-light);">—</span> какие микроанимации добавить элементам
+<span style="color: var(--blue-light);">    </span><span style="color: var(--text-secondary);">(наведение, клик, появление при загрузке,</span>
+<span style="color: var(--blue-light);">    </span><span style="color: var(--text-secondary);">появление при скролле)</span>
+<span style="color: var(--blue-light);">—</span> где остановиться, чтобы не отвлекать
+
+<span style="color: var(--rose-bright);">Принцип: едва заметно.</span> 200–600 мс,
+мягкие easing, только там, где помогает.
+
+В конце — одной фразой: что сделал и зачем.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 20 ПРОМПТ-ЛАЙФХАКИ ============ -->
+  <section data-screen-label="22 Промпт-лайфхаки" class="bg-cloud-soft dots">
+    <div class="slide-inner">
+      <div class="label rose">Простые промпты для доработки</div>
+      <h2 class="title">Лайфхаки для любого артефакта</h2>
+      <span class="rose-line"></span>
+
+      <div class="grid-2" style="gap: 28px; flex: 1; align-items: stretch;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 12px;">
+          <h3 class="h3" style="font-size: 30px;">Кликабельная ссылка</h3>
+          <div style="background: var(--bg-deep); color: var(--text-light); padding: 18px 22px; border-radius: 10px; font-family: var(--mono); font-size: 24px; line-height: 1.5;">«Сделай слово <span style="color: var(--rose-bright);">[текст]</span> кликабельной ссылкой на <span style="color: var(--blue-light);">[адрес]</span>»</div>
+        </div>
+
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 12px;">
+          <h3 class="h3" style="font-size: 30px;">Переход между секциями</h3>
+          <div style="background: var(--bg-deep); color: var(--text-light); padding: 18px 22px; border-radius: 10px; font-family: var(--mono); font-size: 24px; line-height: 1.5;">«Добавь навигацию — плавная прокрутка к секции <span style="color: var(--rose-bright);">[название]</span>»</div>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 12px;">
+          <h3 class="h3" style="font-size: 30px;">Кнопка открывает форму</h3>
+          <div style="background: var(--bg-deep); color: var(--text-light); padding: 18px 22px; border-radius: 10px; font-family: var(--mono); font-size: 24px; line-height: 1.5;">«При нажатии на кнопку появляется форма с полями <span style="color: var(--rose-bright);">[перечислить]</span>»</div>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 12px;">
+          <h3 class="h3" style="font-size: 30px;">Подравнять элемент</h3>
+          <div style="background: var(--bg-deep); color: var(--text-light); padding: 18px 22px; border-radius: 10px; font-family: var(--mono); font-size: 24px; line-height: 1.5;">«Выровняй по центру / отступ 24px сверху / шрифт крупнее»</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <!-- ============ 17 КАРТИНКИ ============ -->
+  <section data-screen-label="23 Картинки" class="bg-white">
+    <div class="slide-inner">
+      <div class="label">Перед размещением</div>
+      <h2 class="title">Картинки · три способа</h2>
+      <span class="rose-line"></span>
+
+      <div class="grid-3" style="flex: 1; align-items: stretch; gap: 28px;">
+        <div class="card" style="display: flex; flex-direction: column; gap: 16px; padding: 36px 38px;">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <div class="num-circle outline" style="width: 64px; height: 64px; font-size: 32px;">A</div>
+            <h3 class="h3" style="font-size: 30px;">Файлы рядом<br>на компьютере</h3>
+          </div>
+          <p class="body" style="font-size: 24px;">Сохраняете HTML и картинки в одну папку. Открывается только у вас — у других картинки не подгрузятся.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto;">
+            <span class="badge green">+ Самый простой</span>
+            <span class="badge orange">– Только локально</span>
+          </div>
+        </div>
+
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 16px; padding: 36px 38px;">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <div class="num-circle">Б</div>
+            <h3 class="h3" style="font-size: 30px;">Встроить в код<br>через base64</h3>
+          </div>
+          <p class="body" style="font-size: 24px;">Команда Claude: <span class="mono" style="font-size: 24px;">«встрой картинку через base64»</span>. Файл открывается везде без интернета.<br><br><span style="color: var(--rose); font-weight: 700;">В Tilda не получится</span> — нужно разбивать код, ухудшается загрузка. <span style="color: var(--blue); font-weight: 700;">Хорошо встраивается на GitHub.</span></p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto;">
+            <span class="badge green">+ Везде работает</span>
+            <span class="badge orange">– Тяжёлый файл</span>
+          </div>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 16px; padding: 36px 38px;">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <div class="num-circle rose">В</div>
+            <h3 class="h3" style="font-size: 30px;">Хранить<br>на imgbb.com</h3>
+          </div>
+          <p class="body" style="font-size: 24px;">Загружаете на <span class="mono" style="font-size: 24px;">imgbb.com</span> — можно <strong style="color: var(--rose);">сразу массово</strong> все картинки и <strong style="color: var(--rose);">одним кликом скопировать все ссылки</strong>.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto;">
+            <span class="badge green">+ Лёгкий файл</span>
+            <span class="badge green">+ Tilda довольна</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="small" style="margin-top: 24px; font-size: 24px; text-align: center; color: var(--text-secondary); font-style: italic;">Если картинок 2+ и нужно показать другим — однозначно вариант В.</p>
+    </div>
+  </section>
+
+
+  
+
+  <!-- ============ ДЕМО · КАРТИНКИ ============ -->
+  <section data-screen-label="24 Демо · картинки" class="bg-essens dots">
+    <div class="slide-inner">
+      <div class="label">Демо</div>
+      <h2 class="title">Размещаем картинки <span class="blue-word">двумя способами</span></h2>
+      <span class="rose-line"></span>
+
+      <div class="grid-2" style="flex: 1; gap: 36px; align-items: stretch;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 18px; padding: 36px 40px;">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <div class="num-circle">1</div>
+            <h3 class="h3" style="font-size: 32px;">Через base64</h3>
+          </div>
+          <p class="body" style="font-size: 24px;">На экране: команда Claude → встроенная картинка → файл открывается локально без интернета.</p>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 18px; padding: 36px 40px;">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <div class="num-circle rose">2</div>
+            <h3 class="h3" style="font-size: 32px;">Через <span class="mono" style="font-size: 26px;">imgbb.com</span></h3>
+          </div>
+          <p class="body" style="font-size: 24px;">На экране: массовая загрузка → копирование всех ссылок одним кликом → вставка в код.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 16 РАЗМЕЩЕНИЕ ============ -->
+  <section data-screen-label="25 Размещение" class="bg-snow">
+    <div class="slide-inner">
+      <div class="label">Шаг 6 · артефакт выходит в мир</div>
+      <h2 class="title">Размещение · три способа</h2>
+      <span class="rose-line"></span>
+
+      <div class="grid-3" style="flex: 1; align-items: stretch;">
+        <div class="card" style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="badge blue">Способ 0 · самый быстрый</div>
+          <h3 class="h3" style="font-size: 36px;">Скачать и отправить файлом</h3>
+          <p class="body" style="font-size: 24px;">HTML из артефакта → Telegram или почта → получатель открывает в браузере.</p>
+          <div style="margin-top: auto;"><span class="badge green">Никакой регистрации</span></div>
+        </div>
+
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="badge blue">Способ 1</div>
+          <h3 class="h3" style="font-size: 36px;">Tilda</h3>
+          <p class="body" style="font-size: 24px;">Создать страницу → блок HTML → вставить код → опубликовать. Ссылка <span class="mono" style="font-size: 24px;">yourname.tilda.ws</span>.</p>
+          <p class="small" style="font-size: 24px; color: var(--text-muted); font-style: italic;">Лимит ~500 КБ на блок — попросите Claude «раздели на 3 части».</p>
+          <div style="margin-top: auto;"><span class="badge orange">Платная подписка · 700 ₽ / мес</span></div>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="badge rose">Способ 2</div>
+          <h3 class="h3" style="font-size: 36px;">GitHub Pages</h3>
+          <p class="body" style="font-size: 24px;">Repository → uploading existing file → переименовать в <span class="mono" style="font-size: 24px;">index.html</span> → Settings · Pages → Deploy.</p>
+          <div style="margin-top: auto;"><span class="badge green">Бесплатно навсегда</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+
+  
+
+  <!-- ============ СУПЕР-ПРОМПТЫ · ПРАКТИКА 3 ============ -->
+  <section data-screen-label="26 Супер-промпты · Практика 3" class="bg-cloud-soft dots">
+    <div class="slide-inner">
+      <div class="label rose">Супер-промпты · Практика 3</div>
+      <h2 class="title">Размещение · <span class="blue-word">финальный аудит</span></h2>
+      <span class="rose-line"></span>
+
+      <div class="grid-3" style="flex: 1; gap: 22px; align-items: stretch;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="font-size: 40px; line-height: 1;">🏗</div>
+            <h3 class="h3" style="font-size: 26px;">Подготовка к Tilda</h3>
+          </div>
+          <p class="body" style="font-size: 20px; color: var(--text-secondary); line-height: 1.45;">Готовит код к вставке в HTML-блок Tilda — без технических деталей.</p>
+          <div class="code-block" style="font-size: 15px; line-height: 1.5; padding: 16px 18px; flex: 1;"><span style="color: var(--rose-bright);">Мне нужно вставить этот код в Tilda через HTML-блок.</span>
+<span style="color: var(--text-secondary);">В Tilda есть ограничение по размеру блока.</span>
+
+Подготовь код к вставке:
+<span style="color: var(--blue-light);">1.</span> Проверь, есть ли встроенные картинки —
+   если да, скажи, что их нужно вынести,
+   и дай простую инструкцию как
+<span style="color: var(--blue-light);">2.</span> Оцени, поместится ли код в один блок
+<span style="color: var(--blue-light);">3.</span> Если нет — раздели на части так, чтобы
+   каждая часть была отдельным блоком,
+   а части стыковались без швов
+<span style="color: var(--blue-light);">4.</span> Убери всё лишнее, что не влияет
+   на отображение
+
+<span style="color: var(--rose-bright);">В конце скажи:</span> вставлять одним блоком
+или несколькими — и в каком порядке.</div>
+        </div>
+
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="font-size: 40px; line-height: 1;">📱</div>
+            <h3 class="h3" style="font-size: 26px;">Аудит адаптива</h3>
+          </div>
+          <p class="body" style="font-size: 20px; color: var(--text-secondary); line-height: 1.45;">Только мобильная версия — Claude находит и сразу чинит.</p>
+          <div class="code-block" style="font-size: 15px; line-height: 1.5; padding: 16px 18px; flex: 1;"><span style="color: var(--rose-bright);">Проверь артефакт только с точки зрения телефона.</span>
+<span style="color: var(--text-secondary);">Представь, что человек открывает страницу</span>
+<span style="color: var(--text-secondary);">на маленьком экране.</span>
+
+Найди и исправь все проблемы:
+<span style="color: var(--blue-light);">—</span> текст, который вылезает за край
+   или требует листать вбок
+<span style="color: var(--blue-light);">—</span> кнопки, которые слишком мелкие,
+   чтобы удобно нажать пальцем
+<span style="color: var(--blue-light);">—</span> картинки, которые выходят за экран
+<span style="color: var(--blue-light);">—</span> блоки, которые не помещаются по ширине
+<span style="color: var(--blue-light);">—</span> шрифт, который слишком мелкий
+<span style="color: var(--blue-light);">—</span> элементы, которые на компьютере в ряд,
+   а на телефоне должны быть в колонку
+
+<span style="color: var(--rose-bright);">Исправь всё. Версию для компьютера не меняй.</span></div>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="font-size: 40px; line-height: 1;">🚀</div>
+            <h3 class="h3" style="font-size: 26px;">Финальный аудит</h3>
+          </div>
+          <p class="body" style="font-size: 20px; color: var(--text-secondary); line-height: 1.45;">Полная проверка по пяти критериям перед публикацией.</p>
+          <div class="code-block" style="font-size: 15px; line-height: 1.5; padding: 16px 18px; flex: 1;"><span style="color: var(--rose-bright);">Это финальная версия перед публикацией.</span>
+<span style="color: var(--rose-bright);">Проведи полный аудит по пяти критериям:</span>
+
+<span style="color: var(--blue-light);">1. Скорость</span> — нет ли тяжёлых элементов,
+   которые будут долго грузиться?
+<span style="color: var(--blue-light);">2. Адаптив</span> — корректно ли выглядит
+   на телефоне, планшете, компьютере?
+   Назови конкретные проблемы.
+<span style="color: var(--blue-light);">3. UX</span> — понятно ли с первого взгляда,
+   что делать? Есть ли «тупики»?
+<span style="color: var(--blue-light);">4. Контент</span> — нет ли заглушек,
+   незаполненных мест, лишнего?
+<span style="color: var(--blue-light);">5. Ссылки и кнопки</span> — все ли рабочие?
+
+По каждому: статус (✅ ок / ⚠️ замечания)
+и что исправить.
+
+<span style="color: var(--rose-bright);">В конце</span> — список правок по приоритету:
+обязательно / желательно / можно потом.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ДЕМО · ПУБЛИЧНАЯ ССЫЛКА ============ -->
+  <section data-screen-label="27 Демо · публичная ссылка" class="bg-essens dots">
+    <div class="slide-inner" style="justify-content: center; align-items: center; text-align: center;">
+      <div class="label rose">Демо</div>
+      <h2 class="title" style="font-size: 96px; line-height: 1.05;">Размещаем код<br><span class="blue-word">на публичной ссылке</span></h2>
+      <span class="rose-line wide" style="margin: 40px auto 48px;"></span>
+      <div class="label" style="font-size: 28px; letter-spacing: 6px;">▶ Демонстрация на экране</div>
+    </div>
+  </section>
+
+  <!-- ============ 19 ПРОВЕРКА ПОСЛЕ РАЗМЕЩЕНИЯ ============ -->
+  <section data-screen-label="28 Проверка после размещения" class="bg-cloud-soft dots">
+    <div class="slide-inner">
+      <div class="label">После размещения</div>
+      <h2 class="title">Проверьте <span class="blue-word">с разных устройств</span></h2>
+      <span class="rose-line"></span>
+
+      <div class="split2" style="align-items: stretch; gap: 36px;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 18px; padding: 40px 42px;">
+          <div class="badge blue" style="align-self: flex-start;">Что проверить</div>
+
+          <div style="display: flex; gap: 16px; margin: 4px 0 12px; flex-wrap: wrap;">
+            <span class="badge filled" style="font-size: 24px;">💻 Компьютер</span>
+            <span class="badge filled" style="font-size: 24px;">📱 Планшет</span>
+            <span class="badge filled" style="font-size: 24px;">📲 Телефон</span>
+          </div>
+
+          <ul class="b-list" style="font-size: 24px;">
+            <li><span class="b"></span>Кликабельность ссылок и кнопок</li>
+            <li><span class="b"></span>Как отображаются блоки на узком экране</li>
+            <li><span class="b"></span>Скролл — плавный, ничего не залипает</li>
+            <li><span class="b"></span>Картинки загружаются и не битые</li>
+            <li><span class="b"></span>Кнопки переходов между секциями работают</li>
+          </ul>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 18px; padding: 40px 42px;">
+          <div class="badge rose" style="align-self: flex-start;">Как дорабатывать</div>
+          <h3 class="h3" style="font-size: 32px;">Скриншот → Claude</h3>
+          <p class="body" style="font-size: 24px;">Нашли проблему — делаете скриншот, отправляете в Claude и просите исправить именно это.</p>
+
+          <div style="background: var(--bg-deep); color: var(--text-light); padding: 22px 26px; border-radius: 10px; font-family: var(--mono); font-size: 24px; line-height: 1.55; margin-top: auto;">
+            <span style="color: var(--text-secondary);">// прикрепляете скриншот</span><br>
+            <span style="color: var(--rose-bright);">«На телефоне</span> <span style="color: var(--blue-light);">блок с формой</span> <span style="color: var(--rose-bright);">обрезается справа — почини отступы»</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ============ 18 ПЛАТФОРМЫ ============ -->
+  <section data-screen-label="29 Платформы" class="bg-dark">
+    <div class="slide-inner">
+      <div class="label light">Следующий уровень</div>
+      <h2 class="title light">Когда нужно <span style="color: var(--rose-bright);">больше</span>, чем артефакт</h2>
+      <span class="rose-line"></span>
+
+      <div class="split2" style="align-items: stretch;">
+        <div style="padding: 0;">
+          <p class="body light" style="font-size: 28px; line-height: 1.55; margin-bottom: 22px;">Всё, что мы делали — это <strong style="color: var(--blue-light);">базовые инструменты вайбкодинга</strong>. Если хочется строить <strong style="color: white;">сложные сайты, приложения, сервисы</strong> — потребуется более глубокое понимание процессов: подключение разных сервисов, баз данных, проверка безопасности, выстраивание пути пользователя.</p>
+          <p class="body light" style="font-size: 26px; line-height: 1.55; color: var(--text-light);">Это <strong style="color: var(--rose-bright);">реально</strong>. Просто это не «навайбкодила приложение за 15 минут и заработала 10к долларов».</p>
+        </div>
+
+        <div style="background: var(--bg-dark-card); border: 1px solid rgba(4,134,212,0.25); border-radius: var(--radius); padding: 32px 36px; display: flex; flex-direction: column; gap: 16px;">
+          <div class="label light" style="margin-bottom: 0;">★ Работа через Claude</div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 4px;">
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width: 36px; height: 36px; min-width: 36px; border-radius: 10px; background: var(--blue); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800;">1</div>
+              <div>
+                <div style="font-size: 26px; font-weight: 800; color: white; margin-bottom: 4px;">Подключение баз данных</div>
+                <div style="font-size: 24px; color: var(--text-light); line-height: 1.4;">Supabase · Firebase · Airtable · Notion API</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width: 36px; height: 36px; min-width: 36px; border-radius: 10px; background: var(--blue); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800;">2</div>
+              <div>
+                <div style="font-size: 26px; font-weight: 800; color: white; margin-bottom: 4px;">Автоматическая публикация</div>
+                <div style="font-size: 24px; color: var(--text-light); line-height: 1.4;">Через API и коннекторы</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width: 36px; height: 36px; min-width: 36px; border-radius: 10px; background: var(--rose); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800;">3</div>
+              <div>
+                <div style="font-size: 26px; font-weight: 800; color: white; margin-bottom: 4px;">Подключение агентов</div>
+                <div style="font-size: 24px; color: var(--text-light); line-height: 1.4;">К написанию кода</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 8px; padding: 14px 20px; background: rgba(255, 149, 0, 0.12); border-left: 4px solid var(--orange); border-radius: 8px;">
+            <div style="font-size: 24px; font-weight: 800; color: #ffb84d; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px;">⚠ Важно</div>
+            <p style="font-size: 24px; color: var(--text-light); line-height: 1.4;">Требует особой проверки безопасности хранения данных и тестирования.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 19 ШОУКЕЙС ============ -->
+  <section data-screen-label="30 Шоукейс" class="bg-cta dots">
+    <div class="slide-inner" style="justify-content: center; align-items: center; text-align: center;">
+      <div class="label rose">Делимся результатами</div>
+      <h2 class="title" style="font-size: 110px;">Шоукейс</h2>
+      <span class="rose-line wide" style="margin: 40px auto;"></span>
+      <p class="body" style="font-size: 36px; max-width: 1300px; color: var(--text-dark); font-weight: 500; margin-bottom: 48px;">3–4 человека · по 2 минуты · с демонстрацией экрана</p>
+
+      <div class="grid-3" style="gap: 28px; width: 100%; max-width: 1400px;">
+        <div class="card" style="padding: 30px;">
+          <div class="num-circle" style="margin: 0 auto 16px;">1</div>
+          <p class="body" style="font-size: 26px; text-align: center;">Что хотел сделать</p>
+        </div>
+        <div class="card" style="padding: 30px;">
+          <div class="num-circle" style="margin: 0 auto 16px;">2</div>
+          <p class="body" style="font-size: 26px; text-align: center;">Что получилось</p>
+        </div>
+        <div class="card rose-accent" style="padding: 30px;">
+          <div class="num-circle rose" style="margin: 0 auto 16px;">3</div>
+          <p class="body" style="font-size: 26px; text-align: center;">Что удивило</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+
+  <!-- ============ ВАШИ ВОПРОСЫ И ОБРАТНАЯ СВЯЗЬ ============ -->
+  <section data-screen-label="31 Ваши вопросы и обратная связь" class="bg-cta dots">
+    <div class="slide-inner" style="justify-content: center;">
+      <div style="text-align: center;">
+        <div class="label rose">Слово залу</div>
+        <h2 class="title" style="font-size: 84px; line-height: 1.05;">Ваши <span class="blue-word">вопросы</span> и <span class="rose-word">обратная связь</span></h2>
+        <span class="rose-line wide" style="margin: 36px auto 64px;"></span>
+      </div>
+
+      <div class="grid-2" style="gap: 36px; max-width: 1500px; margin: 0 auto; width: 100%;">
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 18px; padding: 48px 44px;">
+          <div class="badge rose" style="align-self: flex-start;">01</div>
+          <h3 class="h3" style="font-size: 36px;">Удалось ли получить удовольствие?</h3>
+          <p class="body" style="font-size: 24px;">Поделитесь ощущениями от процесса — что зашло, что было сложно, что удивило.</p>
+        </div>
+
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 18px; padding: 48px 44px;">
+          <div class="badge blue" style="align-self: flex-start;">02</div>
+          <h3 class="h3" style="font-size: 36px;">Какие вопросы у вас остались?</h3>
+          <p class="body" style="font-size: 24px;">Что осталось непонятным? О чём ещё хочется поговорить — здесь или на коворкинге?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ЗАКРЫТИЕ ============ -->
+  <section data-screen-label="32 Закрытие" class="bg-white">
+    <div class="slide-inner">
+      <div class="label">Закрытие</div>
+      <h2 class="title">Три шага до следующей встречи</h2>
+      <span class="rose-line"></span>
+
+      <div class="grid-3" style="flex: 1; align-items: stretch;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 18px; padding: 44px 42px;">
+          <div class="num-circle">1</div>
+          <h3 class="h3">Одна итерация по своему проекту</h3>
+          <p class="body" style="font-size: 26px;">Одна вещь, которую хотелось изменить. Не переделывать с нуля — довернуть.</p>
+        </div>
+
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 18px; padding: 44px 42px;">
+          <div class="num-circle">2</div>
+          <h3 class="h3">Второй формат</h3>
+          <p class="body" style="font-size: 26px;">Все инструкции у вас в проекте. Берите формат, который не пробовали — лендинг, трекер, игру.</p>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 18px; padding: 44px 42px;">
+          <div class="num-circle rose">3</div>
+          <h3 class="h3">Присылайте свои опубликованные проекты</h3>
+          <p class="body" style="font-size: 26px;">Покажите, что у вас получилось — разберём вместе. Не стесняйтесь даже первой версии.</p>
+        </div>
+      </div>
+
+      <div class="big-insight" style="margin-top: 36px; padding: 36px 80px;">
+        <div class="it" style="font-size: 44px;">Сегодня вы прошли полный цикл:<br><span class="blue-word">для кого</span> → содержание → оформление → <span class="rose-word">интерактивность</span> → размещение</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ ФИНАЛ · УВИДИМСЯ СНОВА ============ -->
+  <section data-screen-label="33 Увидимся снова" class="bg-cta dots">
+    <div class="slide-inner" style="justify-content: center;">
+      <div style="text-align: center;">
+        <div class="label rose">Увидимся снова</div>
+        <h2 class="title" style="font-size: 88px;">До скорой <span class="blue-word">встречи</span></h2>
+        <span class="rose-line wide" style="margin: 32px auto 56px;"></span>
+      </div>
+
+      <div class="grid-2" style="gap: 36px; max-width: 1500px; margin: 0 auto; width: 100%;">
+        <div class="card blue-accent" style="display: flex; flex-direction: column; gap: 18px; padding: 48px 44px; text-align: left;">
+          <div style="display: flex; align-items: baseline; gap: 16px;">
+            <div style="font-size: 84px; font-weight: 800; color: var(--blue); line-height: 0.95; letter-spacing: -2px;">30</div>
+            <div style="font-size: 30px; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">мая</div>
+          </div>
+          <div class="badge blue" style="align-self: flex-start;">Воркшоп №4</div>
+          <h3 class="h3" style="font-size: 34px;">Claude Cowork и Claude Code</h3>
+          <p class="body" style="font-size: 24px;"><strong style="color: var(--text-dark);">Продвинутый уровень работы:</strong> работа с файлами на вашем компьютере напрямую, автоматизации, массовая обработка данных. Мастер-класс с Ириной.</p>
+        </div>
+
+        <div class="card rose-accent" style="display: flex; flex-direction: column; gap: 18px; padding: 48px 44px; text-align: left;">
+          <div style="display: flex; align-items: baseline; gap: 16px;">
+            <div style="font-size: 84px; font-weight: 800; color: var(--rose); line-height: 0.95; letter-spacing: -2px;">31</div>
+            <div style="font-size: 30px; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">мая</div>
+          </div>
+          <div class="badge rose" style="align-self: flex-start;">Коворкинг</div>
+          <h3 class="h3" style="font-size: 34px;">Дорабатываем артефакты</h3>
+          <p class="body" style="font-size: 24px;">Приходите со своим артефактом — будем доводить до идеала вместе.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 64px; text-align: center; font-size: 24px; color: var(--text-secondary); letter-spacing: 3px; text-transform: uppercase; font-weight: 600;">Эссенс · Ирина Клейман · irinakleyman.ru</div>
+    </div>
+  </section>
+
+</deck-stage>
+
+</body>
+</html>
