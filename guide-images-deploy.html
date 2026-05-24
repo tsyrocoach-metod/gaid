@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гайд: картинки и публикация</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap');
+
+  :root {
+    --bg-white: #FFFFFF;
+    --bg-snow: #f9f7f8;
+    --bg-ice: #f3faff;
+    --bg-cloud: #dcecf9;
+    --bg-muted: #f1f1f1;
+    --bg-deep: #0c1a2e;
+    --bg-dark: #122240;
+    --bg-dark-card: #1a2d4a;
+    --blue: #0486d4;
+    --blue-hover: #0d7cbe;
+    --blue-light: #9ad5f8;
+    --blue-soft: rgba(4,134,212,0.12);
+    --blue-glow: rgba(4,134,212,0.3);
+    --blue-gradient: linear-gradient(135deg,#0486d4 0%,#0d7cbe 100%);
+    --rose: #ec79a1;
+    --rose-soft: rgba(236,121,161,0.12);
+    --rose-glow: rgba(236,121,161,0.25);
+    --rose-gradient: linear-gradient(135deg,#ec79a1 0%,#ff87b0 100%);
+    --green: #34c759;
+    --green-soft: rgba(52,199,89,0.12);
+    --orange: #ff9500;
+    --orange-soft: rgba(255,149,0,0.12);
+    --text-dark: #1a1a2e;
+    --text-primary: #51627d;
+    --text-secondary: #7a8ea8;
+    --text-muted: #acb4c1;
+    --text-white: #FFFFFF;
+    --text-light: #e0e8f0;
+    --text-light-secondary: #8ba3c7;
+    --border: rgba(4,134,212,0.12);
+    --border-accent: rgba(4,134,212,0.3);
+    --border-light: rgba(0,0,0,0.06);
+    --radius-xs: 5px;
+    --radius-sm: 12px;
+    --radius: 20px;
+    --radius-lg: 30px;
+    --font: 'Nunito Sans', Arial, sans-serif;
+    --shadow-blue: 0 8px 32px rgba(4,134,212,0.15);
+    --shadow-rose: 0 8px 32px rgba(236,121,161,0.15);
+    --shadow-card: 0 2px 16px rgba(0,0,0,0.05);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg-snow);
+    color: var(--text-primary);
+    font-family: var(--font);
+    line-height: 1.6;
+    font-weight: 500;
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  .guide-header {
+    background:
+      radial-gradient(ellipse at 18% 50%, rgba(236,121,161,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 82% 60%, rgba(4,134,212,0.14) 0%, transparent 55%),
+      var(--bg-cloud);
+    padding: 56px 40px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .guide-header::before {
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle 3px at 78% 25%, rgba(4,134,212,0.2) 0%, transparent 100%),
+      radial-gradient(circle 4px at 85% 55%, rgba(4,134,212,0.15) 0%, transparent 100%),
+      radial-gradient(circle 3px at 10% 70%, rgba(236,121,161,0.18) 0%, transparent 100%),
+      radial-gradient(circle 4px at 6%  45%, rgba(236,121,161,0.12) 0%, transparent 100%);
+    pointer-events:none;
+  }
+  .guide-header > * { position:relative; z-index:2; }
+  .header-label {
+    font-size:11px; text-transform:uppercase; letter-spacing:3px;
+    color:var(--blue); font-weight:700; margin-bottom:14px;
+  }
+  .guide-header h1 {
+    font-size:42px; font-weight:800; color:var(--text-dark);
+    line-height:1.1; margin-bottom:14px; letter-spacing:0.3px;
+  }
+  .guide-header h1 span { color:var(--blue); }
+  .rose-line-center {
+    display:block; width:80px; height:3px;
+    background:var(--rose); margin:0 auto 16px; border-radius:2px;
+  }
+  .guide-header .subtitle {
+    font-size:15px; color:var(--text-secondary);
+    max-width:480px; margin:0 auto; font-weight:500; line-height:1.65;
+  }
+
+  /* ===== BREADCRUMB ===== */
+  .breadcrumb {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border-light);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-height: 48px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+  }
+  .bc-item {
+    font-size:12px; font-weight:700; color:var(--text-muted);
+    text-transform:uppercase; letter-spacing:1px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .bc-item.active { color:var(--blue); }
+  .bc-item.clickable { cursor:pointer; }
+  .bc-item.clickable:hover { color:var(--blue); }
+  .bc-sep { color:var(--text-muted); font-size:11px; }
+
+  /* ===== WIZARD CONTAINER ===== */
+  .wizard-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ===== SCREEN ===== */
+  .screen { display:none; }
+  .screen.active { display:block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)} }
+
+  /* ===== SCREEN HEADER ===== */
+  .screen-eyebrow {
+    font-size:11px; text-transform:uppercase; letter-spacing:2.5px;
+    color:var(--blue); font-weight:700; margin-bottom:8px;
+  }
+  .screen-title {
+    font-size:30px; font-weight:800; color:var(--text-dark);
+    line-height:1.2; margin-bottom:10px;
+  }
+  .screen-title span { color:var(--rose); }
+  .blue-bar {
+    display:block; width:60px; height:3px;
+    background:var(--blue); border-radius:2px; margin-bottom:16px;
+  }
+  .screen-desc {
+    font-size:15px; color:var(--text-secondary);
+    line-height:1.7; margin-bottom:32px;
+    max-width:600px;
+  }
+
+  /* ===== BIG CHOICE BUTTONS ===== */
+  .choice-grid {
+    display:grid; gap:14px; margin-bottom:32px;
+  }
+  .choice-grid.cols2 { grid-template-columns:1fr 1fr; }
+  .choice-grid.cols1 { grid-template-columns:1fr; }
+
+  .choice-btn {
+    background:var(--bg-white);
+    border:2px solid var(--border-light);
+    border-radius:var(--radius);
+    padding:24px 28px;
+    cursor:pointer;
+    text-align:left;
+    transition:all 0.2s;
+    box-shadow:var(--shadow-card);
+    position:relative;
+    overflow:hidden;
+  }
+  .choice-btn::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:3px;
+    background:var(--blue-gradient);
+    opacity:0; transition:opacity 0.2s;
+  }
+  .choice-btn:hover { border-color:var(--border-accent); box-shadow:var(--shadow-blue); transform:translateY(-2px); }
+  .choice-btn:hover::before { opacity:1; }
+  .choice-btn.rose-btn:hover { border-color:rgba(236,121,161,0.4); box-shadow:var(--shadow-rose); }
+  .choice-btn.rose-btn::before { background:var(--rose-gradient); }
+
+  .choice-icon { font-size:28px; margin-bottom:12px; display:block; }
+  .choice-label {
+    font-size:17px; font-weight:800; color:var(--text-dark);
+    margin-bottom:6px; line-height:1.2;
+  }
+  .choice-sub {
+    font-size:13px; color:var(--text-secondary);
+    line-height:1.55; font-weight:500;
+  }
+  .choice-badge {
+    display:inline-flex; align-items:center;
+    padding:3px 10px; border-radius:20px;
+    font-size:11px; font-weight:700;
+    margin-bottom:10px; letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+  .badge-blue { background:var(--blue-soft); color:var(--blue); border:1px solid rgba(4,134,212,0.2); }
+  .badge-green { background:var(--green-soft); color:#2db84d; border:1px solid rgba(52,199,89,0.2); }
+  .badge-orange { background:var(--orange-soft); color:#e68600; border:1px solid rgba(255,149,0,0.2); }
+  .badge-rose { background:var(--rose-soft); color:var(--rose); border:1px solid rgba(236,121,161,0.2); }
+
+  /* ===== STEP LIST ===== */
+  .steps { display:flex; flex-direction:column; gap:16px; margin-bottom:32px; }
+  .step {
+    display:flex; gap:18px; align-items:flex-start;
+  }
+  .step-num {
+    width:40px; height:40px; min-width:40px;
+    border-radius:var(--radius-sm);
+    background:var(--blue); color:white;
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; font-weight:800; margin-top:2px;
+    flex-shrink:0;
+  }
+  .step-num.rose-num { background:var(--rose-gradient); }
+  .step-num.green-num { background:linear-gradient(135deg,#34c759,#2db84d); }
+  .step-card {
+    background:var(--bg-white);
+    border:1px solid var(--border-light);
+    border-radius:var(--radius);
+    padding:20px 24px;
+    flex:1;
+    box-shadow:var(--shadow-card);
+  }
+  .step-card h4 {
+    font-size:15px; font-weight:800;
+    color:var(--text-dark); margin-bottom:6px; line-height:1.3;
+  }
+  .step-card p {
+    font-size:14px; color:var(--text-secondary);
+    line-height:1.65; font-weight:500;
+  }
+  .step-card p + p { margin-top:8px; }
+
+  /* ===== SCREENSHOT SLOT ===== */
+  .ss-slot {
+    margin:14px 0 4px;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(4,134,212,0.05) 0%, transparent 60%),
+      var(--bg-snow);
+    border:2px dashed rgba(4,134,212,0.22);
+    border-radius:var(--radius-sm);
+    padding:20px 16px;
+    text-align:center;
+  }
+  .ss-slot.tall { padding:32px 16px; }
+  .ss-icon { font-size:22px; margin-bottom:6px; }
+  .ss-title { font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:3px; }
+  .ss-desc { font-size:11px; color:var(--text-muted); font-weight:500; }
+
+  /* Mock browser inside slot */
+  .mock-browser {
+    background:var(--bg-white); border-radius:var(--radius-sm);
+    border:1px solid var(--border-light); overflow:hidden;
+    margin:10px auto 0; max-width:440px;
+    box-shadow:var(--shadow-card); text-align:left;
+  }
+  .mock-bar {
+    background:var(--bg-muted); padding:7px 10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .mock-dots { display:flex; gap:4px; }
+  .mock-dot { width:8px; height:8px; border-radius:50%; }
+  .mock-dot.r{background:#ff5f57} .mock-dot.y{background:#febc2e} .mock-dot.g{background:#28c840}
+  .mock-url {
+    flex:1; background:var(--bg-white); border-radius:4px;
+    padding:3px 8px; font-size:10px; color:var(--text-muted);
+    border:1px solid var(--border-light);
+  }
+  .mock-body {
+    padding:14px; min-height:60px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .mock-body-label { font-size:11px; color:var(--text-muted); font-weight:600; letter-spacing:0.5px; }
+
+  /* ===== INFO / NOTE BLOCKS ===== */
+  .info-block {
+    display:flex; gap:12px; align-items:flex-start;
+    border-radius:var(--radius-sm); padding:16px 18px;
+    margin:14px 0; font-size:13px; line-height:1.65;
+    font-weight:500;
+  }
+  .info-block.tip { background:var(--green-soft); border:1px solid rgba(52,199,89,0.25); color:#1a5c2a; }
+  .info-block.warn { background:var(--orange-soft); border:1px solid rgba(255,149,0,0.3); color:#7a4400; }
+  .info-block.note { background:var(--blue-soft); border:1px solid var(--border-accent); color:#0a4a7a; }
+  .info-block.danger { background:rgba(255,59,48,0.08); border:1px solid rgba(255,59,48,0.25); color:#8b0000; }
+  .info-icon { font-size:18px; flex-shrink:0; margin-top:1px; }
+  .info-block p strong { font-weight:800; }
+
+  /* Step note */
+  .step-note {
+    margin-top:10px; padding:10px 14px;
+    background:var(--bg-ice); border-left:3px solid var(--blue);
+    border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+    font-size:13px; color:var(--blue); font-weight:600;
+    line-height:1.5;
+  }
+  .step-note.rose { background:rgba(236,121,161,0.07); border-left-color:var(--rose); color:#a0446e; }
+  .step-note.green { background:var(--green-soft); border-left-color:var(--green); color:#1a5c2a; }
+
+  /* ===== PROMPT BLOCK ===== */
+  .prompt-wrap { margin:12px 0; }
+  .prompt-block {
+    background:var(--bg-deep); border-radius:var(--radius-sm);
+    padding:16px 20px; position:relative; overflow:hidden;
+  }
+  .prompt-block::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:var(--blue-gradient);
+  }
+  .prompt-lbl {
+    font-size:10px; font-weight:700; color:var(--text-light-secondary);
+    text-transform:uppercase; letter-spacing:2px; margin-bottom:8px;
+  }
+  .prompt-text {
+    font-size:13px; color:var(--text-light);
+    line-height:1.7; font-style:italic; font-weight:500;
+  }
+  .copy-btn {
+    position:absolute; top:12px; right:12px;
+    background:rgba(4,134,212,0.2); border:1px solid rgba(4,134,212,0.3);
+    border-radius:4px; padding:4px 10px;
+    font-size:11px; font-weight:700; color:var(--blue-light);
+    cursor:pointer; font-family:var(--font); transition:background 0.2s;
+  }
+  .copy-btn:hover { background:rgba(4,134,212,0.35); }
+  .copy-btn.copied { color:var(--green); border-color:rgba(52,199,89,0.4); background:rgba(52,199,89,0.1); }
+
+  /* ===== CODE TRANSFORM ===== */
+  .code-transform {
+    background:var(--bg-deep); border-radius:var(--radius-sm);
+    overflow:hidden; margin:12px 0;
+  }
+  .ct-row {
+    padding:10px 16px; font-size:12px; font-weight:500;
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .ct-row + .ct-row { border-top:1px solid rgba(255,255,255,0.06); }
+  .ct-lbl { font-weight:700; text-transform:uppercase; letter-spacing:1px; font-size:10px; min-width:44px; margin-top:2px; }
+  .ct-lbl.was { color:#8ba3c7; }
+  .ct-lbl.now { color:rgba(52,199,89,0.8); }
+  .ct-val { font-family:monospace; font-size:12px; color:var(--text-light); word-break:break-all; }
+  .ct-val strong { color:var(--blue-light); }
+  .ct-val.green strong { color:rgba(160,230,180,1); }
+
+  /* ===== SECTION DIVIDER ===== */
+  .section-divider {
+    font-size:11px; font-weight:700; text-transform:uppercase;
+    letter-spacing:2px; color:var(--text-muted);
+    display:flex; align-items:center; gap:12px;
+    margin:28px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content:''; flex:1; height:1px; background:var(--border-light);
+  }
+
+  /* ===== CHECKLIST ===== */
+  .checklist { list-style:none; margin:12px 0; }
+  .checklist li {
+    display:flex; align-items:flex-start; gap:10px;
+    padding:10px 0; border-bottom:1px solid var(--border-light);
+    font-size:14px; color:var(--text-primary); font-weight:500;
+    line-height:1.5;
+  }
+  .checklist li:last-child { border-bottom:none; }
+  .check-box {
+    width:20px; height:20px; min-width:20px;
+    border-radius:5px; border:2px solid var(--blue);
+    display:flex; align-items:center; justify-content:center;
+    margin-top:1px; cursor:pointer; transition:background 0.15s;
+    flex-shrink:0;
+  }
+  .check-box:hover { background:var(--blue-soft); }
+  .check-box.done { background:var(--blue); }
+  .check-box.done::after { content:'✓'; color:white; font-size:11px; font-weight:800; }
+  .check-text.done-text { text-decoration:line-through; color:var(--text-muted); }
+
+  /* ===== FAQ ===== */
+  .faq { margin:8px 0; }
+  .faq-item {
+    border:1px solid var(--border-light); border-radius:var(--radius-sm);
+    overflow:hidden; margin-bottom:6px; box-shadow:var(--shadow-card);
+  }
+  .faq-q {
+    padding:14px 18px; font-size:14px; font-weight:700;
+    color:var(--text-dark); cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--bg-white); transition:background 0.2s; user-select:none;
+  }
+  .faq-q:hover { background:var(--bg-snow); }
+  .faq-arrow {
+    width:20px; height:20px; border-radius:50%;
+    background:var(--blue-soft); color:var(--blue);
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:800; flex-shrink:0;
+    transition:transform 0.2s;
+  }
+  .faq-item.open .faq-arrow { transform:rotate(180deg); background:var(--blue); color:white; }
+  .faq-a {
+    display:none; padding:0 18px 14px;
+    font-size:13px; color:var(--text-secondary);
+    line-height:1.7; background:var(--bg-white); font-weight:500;
+  }
+  .faq-item.open .faq-a { display:block; }
+
+  /* ===== NAV FOOTER ===== */
+  .nav-footer {
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:40px; padding-top:28px;
+    border-top:1px solid var(--border-light);
+    gap:12px; flex-wrap:wrap;
+  }
+  .btn {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 28px; border-radius:var(--radius-lg);
+    font-family:var(--font); font-size:14px; font-weight:700;
+    cursor:pointer; border:none; transition:transform 0.18s, box-shadow 0.18s;
+    letter-spacing:0.3px; text-decoration:none;
+  }
+  .btn:hover { transform:translateY(-1px); }
+  .btn-primary { background:var(--blue); color:white; box-shadow:0 4px 20px var(--blue-glow); }
+  .btn-ghost { background:var(--blue-soft); color:var(--blue); }
+  .btn-outline { background:transparent; color:var(--blue); border:1.5px solid var(--blue); }
+  .btn-rose { background:var(--rose-gradient); color:white; box-shadow:0 4px 20px var(--rose-glow); }
+
+  /* ===== SUCCESS BOX ===== */
+  .success-box {
+    background:linear-gradient(135deg,var(--bg-ice) 0%,rgba(236,121,161,0.07) 100%);
+    border:1px solid var(--border); border-radius:var(--radius);
+    padding:40px 32px; text-align:center; margin-top:40px;
+  }
+  .success-emoji { font-size:44px; margin-bottom:14px; }
+  .success-box h3 { font-size:22px; font-weight:800; color:var(--text-dark); margin-bottom:8px; }
+  .success-box p { font-size:14px; color:var(--text-secondary); line-height:1.65; max-width:440px; margin:0 auto 20px; }
+
+  /* ===== COMPARE TABLE ===== */
+  .compare-wrap { background:var(--bg-white); border-radius:var(--radius-sm); border:1px solid var(--border-light); overflow:hidden; margin:16px 0; box-shadow:var(--shadow-card); }
+  .compare-table { width:100%; border-collapse:collapse; }
+  .compare-table th { background:var(--bg-cloud); padding:12px 16px; text-align:left; font-size:13px; font-weight:800; color:var(--text-dark); border-bottom:2px solid var(--blue); }
+  .compare-table th.hl { background:var(--blue-soft); color:var(--blue); }
+  .compare-table td { padding:11px 16px; font-size:13px; color:var(--text-primary); border-bottom:1px solid var(--border-light); font-weight:500; }
+  .compare-table tr:last-child td { border-bottom:none; }
+  .compare-table td.hl { background:rgba(4,134,212,0.03); font-style:italic; font-size:12px; }
+
+  /* ===== CONFETTI CANVAS ===== */
+  #confetti-canvas {
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    pointer-events:none; z-index:9999;
+  }
+
+  /* ===== PROGRESS STRIP ===== */
+  .progress-strip {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border-light);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    transition: background 0.4s;
+  }
+  .progress-strip.celebrating {
+    background: linear-gradient(90deg, rgba(4,134,212,0.06) 0%, rgba(236,121,161,0.06) 100%);
+  }
+  .progress-bar-outer {
+    flex: 1;
+    height: 8px;
+    background: var(--bg-muted);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--blue-gradient);
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-bar-inner::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -60%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shimmer 2s infinite;
+  }
+  @keyframes shimmer { to { left: 120%; } }
+  .progress-bar-inner.celebrating {
+    background: linear-gradient(90deg, #0486d4, #ec79a1, #34c759);
+    background-size: 200% 100%;
+    animation: rainbowShift 2s linear infinite;
+  }
+  @keyframes rainbowShift { to { background-position: 200% 0; } }
+
+  .progress-label {
+    font-size: 12px; font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    min-width: 32px;
+    text-align: right;
+  }
+  .encourage-bubble {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-snow);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+    animation: popIn 0.3s cubic-bezier(.34,1.56,.64,1);
+    white-space: nowrap;
+  }
+  .encourage-bubble.visible { display: flex; }
+  .encourage-bubble.blue-bubble { background: var(--blue-soft); color: var(--blue); border-color: rgba(4,134,212,0.2); }
+  .encourage-bubble.rose-bubble { background: var(--rose-soft); color: var(--rose); border-color: rgba(236,121,161,0.2); }
+  .encourage-bubble.green-bubble { background: var(--green-soft); color: #1a6b32; border-color: rgba(52,199,89,0.25); }
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+
+  /* ===== CELEBRATION TOASTS ===== */
+  .toast-container {
+    position: fixed;
+    bottom: 28px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 9998;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+    pointer-events: none;
+  }
+  .toast {
+    background: var(--bg-deep);
+    color: var(--text-light);
+    padding: 14px 28px;
+    border-radius: var(--radius-lg);
+    font-size: 15px; font-weight: 700;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    display: flex; align-items: center; gap: 10px;
+    animation: toastIn 0.4s cubic-bezier(.34,1.56,.64,1) forwards;
+    border: 1px solid rgba(4,134,212,0.2);
+    white-space: nowrap;
+  }
+  .toast.fadeout { animation: toastOut 0.4s ease forwards; }
+  @keyframes toastIn {
+    from { opacity:0; transform:translateY(20px) scale(0.9); }
+    to   { opacity:1; transform:translateY(0)    scale(1);   }
+  }
+  @keyframes toastOut {
+    from { opacity:1; transform:translateY(0); }
+    to   { opacity:0; transform:translateY(-10px); }
+  }
+
+  /* ===== INLINE CHEER in step-note ===== */
+  .cheer-inline {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 700;
+    color: var(--blue);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:600px){
+    .guide-header { padding:40px 20px 36px; }
+    .guide-header h1 { font-size:28px; }
+    .screen-title { font-size:24px; }
+    .choice-grid.cols2 { grid-template-columns:1fr; }
+    .step { flex-direction:column; }
+    .step-num { margin-top:0; }
+    .nav-footer { flex-direction:column-reverse; }
+    .btn { width:100%; justify-content:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="guide-header">
+  <div class="header-label">Практикум Эссенс · Воркшоп</div>
+  <h1>Картинки и <span>публикация</span></h1>
+  <span class="rose-line-center"></span>
+  <p class="subtitle">Интерактивный гайд — выбери что хочешь сделать и получи пошаговую инструкцию</p>
+</header>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- PROGRESS STRIP -->
+<div class="progress-strip" id="progress-strip">
+  <div class="encourage-bubble" id="encourage-bubble">✨ Ты справляешься!</div>
+  <div class="progress-bar-outer">
+    <div class="progress-bar-inner" id="progress-bar-inner" style="width:0%"></div>
+  </div>
+  <div class="progress-label" id="progress-label">0%</div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb" id="breadcrumb">
+  <span class="bc-item active" id="bc-root">🏠 Старт</span>
+</div>
+
+<!-- WIZARD -->
+<div class="wizard-wrap">
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCREEN 0: ROOT — что хочешь сделать?           -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="screen active" id="s-root">
+  <div class="screen-eyebrow">С чего начнём?</div>
+  <h2 class="screen-title">Что ты хочешь <span>сделать?</span></h2>
+  <span class="blue-bar"></span>
+  <p class="screen-desc">Выбери — и получишь точную пошаговую инструкцию для своей задачи.</p>
+
+  <div class="choice-grid cols2">
+    <div class="choice-btn" onclick="go('s-images', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'}])">
+      <span class="choice-icon">🖼</span>
+      <div class="choice-label">Добавить картинки в артефакт</div>
+      <div class="choice-sub">Вставить свои фотографии или изображения в HTML-страницу</div>
+    </div>
+    <div class="choice-btn rose-btn" onclick="go('s-publish-where', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'}])">
+      <span class="choice-icon">🚀</span>
+      <div class="choice-label">Опубликовать артефакт</div>
+      <div class="choice-sub">Разместить готовую HTML-страницу чтобы получить ссылку</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCREEN: IMAGES — как передаёшь?               -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="screen" id="s-images">
+  <div class="screen-eyebrow">Картинки в артефакте</div>
+  <h2 class="screen-title">Как будешь <span>передавать</span> файл?</h2>
+  <span class="blue-bar"></span>
+  <p class="screen-desc">От этого зависит как лучше вставить картинки — встроить прямо в код или хранить на внешнем хостинге.</p>
+
+  <div class="choice-grid cols2">
+    <div class="choice-btn" onclick="go('s-img-base64', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-images',label:'🖼 Картинки',screen:'s-images'}])">
+      <span class="choice-badge badge-blue">Файл</span>
+      <span class="choice-icon">📨</span>
+      <div class="choice-label">Отправлять как файл</div>
+      <div class="choice-sub">Скачаю HTML и отправлю в Telegram или на почту — без публикации</div>
+    </div>
+    <div class="choice-btn rose-btn" onclick="go('s-img-publish', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-images',label:'🖼 Картинки',screen:'s-images'}])">
+      <span class="choice-badge badge-rose">Ссылка</span>
+      <span class="choice-icon">🔗</span>
+      <div class="choice-label">Публиковать по ссылке</div>
+      <div class="choice-sub">Хочу получить постоянный URL — на Tilda или GitHub Pages</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCREEN: IMG BASE64 — встроить в код            -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="screen" id="s-img-base64">
+  <div class="screen-eyebrow">Картинки · Встроить в код</div>
+  <h2 class="screen-title">Способ А — <span>base64</span></h2>
+  <span class="blue-bar"></span>
+  <p class="screen-desc">Картинка станет частью HTML-файла. Работает везде без интернета. Подходит для одной-двух иконок или логотипа.</p>
+
+  <div class="info-block warn">
+    <span class="info-icon">⚠️</span>
+    <p><strong>Ограничение:</strong> Файл становится тяжёлым. Если планируешь позже публиковать на Tilda — она не примет код больше ~500 КБ. Для нескольких фото лучше использовать внешние ссылки.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-card">
+        <h4>Прикрепи картинку к сообщению в Claude</h4>
+        <p>Нажми на скрепку (📎) в поле ввода → выбери файл с компьютера. Можно перетащить прямо в чат.</p>
+        <div class="ss-slot">
+          <div class="ss-icon">📎</div>
+          <div class="ss-title">Скриншот: кнопка прикрепления файла в Claude</div>
+          <div class="ss-desc">Иконка скрепки в левом нижнем углу поля ввода</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-card">
+        <h4>Напиши промпт Claude</h4>
+        <p>После прикрепления картинки напиши в том же сообщении:</p>
+        <div class="prompt-wrap">
+          <div class="prompt-block">
+            <div class="prompt-lbl">Промпт для Claude</div>
+            <div class="prompt-text">«Встрой эту картинку прямо в код через base64»</div>
+            <button class="copy-btn" onclick="copyText(this,'Встрой эту картинку прямо в код через base64')">Копировать</button>
+          </div>
+        </div>
+        <div class="step-note">Claude автоматически закодирует картинку и вставит её в HTML. Ничего больше делать не нужно.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-card">
+        <h4>Проверь в предпросмотре</h4>
+        <p>Нажми кнопку предпросмотра артефакта — картинка должна отображаться сразу, без загрузки из интернета.</p>
+        <div class="ss-slot">
+          <div class="ss-icon">👁</div>
+          <div class="ss-title">Скриншот: предпросмотр артефакта с картинкой</div>
+          <div class="ss-desc">Кнопка предпросмотра в правом верхнем углу панели артефакта</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-card">
+        <h4>Скачай и отправь файл</h4>
+        <p>Нажми кнопку скачивания (⬇️) в правом верхнем углу артефакта → сохрани как <code>название.html</code> → отправь в Telegram или на почту.</p>
+        <div class="ss-slot">
+          <div class="ss-icon">⬇️</div>
+          <div class="ss-title">Скриншот: кнопка скачивания артефакта</div>
+          <div class="ss-desc">Иконка загрузки в правом верхнем углу панели артефакта</div>
+        </div>
+        <div class="step-note green">✓ Получатель открывает файл в браузере — всё работает без интернета</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-footer">
+    <button class="btn btn-ghost" onclick="go('s-images')">← Назад</button>
+    <button class="btn btn-outline" onclick="go('s-img-prompts')">Промпты для подравнивания →</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCREEN: IMG + PUBLISH — какая платформа?      -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="screen" id="s-img-publish">
+  <div class="screen-eyebrow">Картинки · Публикация по ссылке</div>
+  <h2 class="screen-title">Где хочешь <span>опубликовать?</span></h2>
+  <span class="blue-bar"></span>
+  <p class="screen-desc">Сначала добавим картинки через внешние ссылки — файл останется лёгким. Потом опубликуем.</p>
+
+  <div class="info-block note">
+    <span class="info-icon">💡</span>
+    <p><strong>Порядок важен:</strong> Сначала загружаем картинки на хостинг и вставляем ссылки в артефакт. Только потом публикуем. Так файл не превысит лимиты платформ.</p>
+  </div>
+
+  <div class="section-divider">Куда публикуем?</div>
+
+  <div class="choice-grid cols2">
+    <div class="choice-btn" onclick="go('s-img-drive-then-tilda', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-images',label:'🖼 Картинки',screen:'s-images'},{id:'bc-img-pub',label:'📍 Публикация',screen:'s-img-publish'}])">
+      <span class="choice-badge badge-orange">Платная подписка</span>
+      <span class="choice-icon">🌐</span>
+      <div class="choice-label">На Tilda</div>
+      <div class="choice-sub">Есть подписка Tilda — хочу разместить на своём сайте или поддомене tilda.ws</div>
+    </div>
+    <div class="choice-btn" onclick="go('s-img-drive-then-github', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-images',label:'🖼 Картинки',screen:'s-images'},{id:'bc-img-pub',label:'📍 Публикация',screen:'s-img-publish'}])">
+      <span class="choice-badge badge-green">Бесплатно</span>
+      <span class="choice-icon">🐙</span>
+      <div class="choice-label">На GitHub Pages</div>
+      <div class="choice-sub">Хочу бесплатную постоянную ссылку — без подписок и ограничений</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCREEN: IMG → DRIVE → TILDA                   -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="screen" id="s-img-drive-then-tilda">
+  <div class="screen-eyebrow">Картинки + Tilda · Пошагово</div>
+  <h2 class="screen-title">Картинки через Drive, <span>публикация на Tilda</span></h2>
+  <span class="blue-bar"></span>
+  <p class="screen-desc">Полный маршрут: загружаем картинки на Google Drive → вставляем в артефакт → публикуем на Tilda.</p>
+
+  <div class="section-divider">Часть 1 — Загрузить картинки</div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-card">
+        <h4>Открой Google Drive</h4>
+        <p>Перейди на <strong>drive.google.com</strong> и войди в аккаунт Google (тот же что для Gmail).</p>
+        <div class="ss-slot" style="padding:0;overflow:hidden;border-radius:var(--radius-sm);"><img src="https://i.ibb.co/NdQb3rbv/sign-in-github.png" alt="GitHub Sign up страница" style="width:100%; border-radius:8px; display:block;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-card">
+        <h4>Создай новый репозиторий</h4>
+        <p>Нажми <strong>«+»</strong> в правом верхнем углу → <strong>«New repository»</strong> → название латиницей без пробелов (например <code>my-landing</code>) → выбери <strong>Public</strong> → <strong>«Create repository»</strong>.</p>
+        <div class="ss-slot" style="padding:0;overflow:hidden;border-radius:var(--radius-sm);"><img src="https://i.ibb.co/wFFGWmnw/create-repo-github.png" alt="GitHub создание репозитория" style="width:100%; border-radius:8px; display:block;"></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">8</div>
+      <div class="step-card">
+        <h4>Загрузи HTML-файл</h4>
+        <p>На странице репозитория нажми <strong>«uploading an existing file»</strong> → перетащи файл → <strong>назови его <code>index.html</code></strong> → <strong>«Commit changes»</strong> (дважды).</p>
+        <div class="ss-slot" style="padding:0;overflow:hidden;border-radius:var(--radius-sm);"><img src="https://i.ibb.co/1fgrzKTJ/create-repo-2.png" alt="GitHub загрузка файла" style="width:100%; border-radius:8px; display:block;"></div>
+        <div class="step-note rose">‼️ Файл ОБЯЗАТЕЛЬНО называется <code>index.html</code> — именно так!</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">9</div>
+      <div class="step-card">
+        <h4>Включи GitHub Pages</h4>
+        <p>Вкладка <strong>«Settings»</strong> → левое меню <strong>«Pages»</strong> → Source: <strong>«Deploy from a branch»</strong> → Branch: <strong>main</strong>, папка: <strong>/ (root)</strong> → <strong>«Save»</strong>.</p>
+        <div class="ss-slot tall">
+          <div class="ss-icon">⚙️</div>
+          <div class="ss-title">Скриншот: раздел Pages в Settings репозитория</div>
+          <div class="ss-desc">Settings → Pages → Source → Branch: main → Save</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num rose-num">10</div>
+      <div class="step-card">
+        <h4>Подожди 1–2 минуты и получи ссылку</h4>
+        <p>Обнови страницу Settings → Pages. Появится зелёный блок со ссылкой: <code>https://ваш-ник.github.io/my-landing</code>.</p>
+        <div class="ss-slot">
+          <div class="ss-icon">🟢</div>
+          <div class="ss-title">Скриншот: зелёный блок с готовой ссылкой</div>
+          <div class="ss-desc">«Your site is live at https://...» в разделе Pages</div>
+        </div>
+        <div class="step-note green" onclick="miniCelebrate(); showToast('🐙 GitHub Pages — теперь у тебя есть бесплатный сайт навсегда!', 3500)" style="cursor:pointer;">
+          🎉 Ссылка готова! Нажми сюда чтобы отпраздновать 🎊
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-footer">
+    <button class="btn btn-ghost" onclick="go('s-img-publish')">← Назад</button>
+    <button class="btn btn-primary" onclick="go('s-checklist', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-check',label:'✅ Проверка',screen:'s-checklist'}])">Финальная проверка →</button>
+  </div>
+</div>
+
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCREEN: IMG → DRIVE → GITHUB                  -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="screen" id="s-img-drive-then-github">
+  <div class="screen-eyebrow">Картинки + GitHub Pages · Пошагово</div>
+  <h2 class="screen-title">Картинки через Drive, <span>публикация на GitHub</span></h2>
+  <span class="blue-bar"></span>
+  <p class="screen-desc">Полный маршрут: загружаем картинки на Google Drive → вставляем в артефакт → публикуем на GitHub Pages бесплатно.</p>
+
+  <div class="section-divider">Часть 1 — Загрузить картинки</div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-card">
+        <h4>Открой Google Drive</h4>
+        <p>Перейди на <strong>drive.google.com</strong> и войди в аккаунт Google.</p>
+        <div class="ss-slot">
+          <div class="mock-browser">
+            <div class="mock-bar"><div class="mock-dots"><div class="mock-dot r"></div><div class="mock-dot y"></div><div class="mock-dot g"></div></div><div class="mock-url">drive.google.com</div></div>
+            <div class="mock-body"><div class="mock-body-label">📁 Google Drive — скриншот главной страницы</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-card">
+        <h4>Загрузи картинку и открой доступ</h4>
+        <p>Нажми <strong>«+ Создать»</strong> → <strong>«Загрузить файл»</strong>. После загрузки — правой кнопкой на файл → <strong>«Открыть доступ»</strong> → <strong>«Все у кого есть ссылка»</strong> → роль <strong>«Читатель»</strong> → <strong>«Готово»</strong>.</p>
+        <div class="ss-slot">
+          <div class="ss-icon">🔓</div>
+          <div class="ss-title">Скриншот: окно настройки доступа к файлу</div>
+          <div class="ss-desc">Правая кнопка → «Открыть доступ» → «Все у кого есть ссылка»</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-card">
+        <h4>Преобразуй ссылку</h4>
+        <div class="code-transform">
+          <div class="ct-row"><span class="ct-lbl was">Было</span><span class="ct-val">https://drive.google.com/file/d/<strong>XXXXXXXXXX</strong>/view</span></div>
+          <div class="ct-row"><span class="ct-lbl now">Стало</span><span class="ct-val green">https://drive.google.com/uc?id=<strong>XXXXXXXXXX</strong></span></div>
+        </div>
+        <div class="step-note">Скопируй ID между <code>/d/</code> и <code>/view</code>. Вставь вместо XXXXXXXXXX.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-card">
+        <h4>Попроси Claude вставить картинку</h4>
+        <div class="prompt-wrap">
+          <div class="prompt-block">
+            <div class="prompt-lbl">Промпт для Claude</div>
+            <div class="prompt-text">«Вставь картинку по этой ссылке: https://drive.google.com/uc?id=XXXXXXXXXX»</div>
+            <button class="copy-btn" onclick="copyText(this,'Вставь картинку по этой ссылке: https://drive.google.com/uc?id=XXXXXXXXXX')">Копировать</button>
+          </div>
+        </div>
+        <div class="step-note green">✓ Картинки добавлены. Переходим к публикации на GitHub.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider">Часть 2 — Опубликовать на GitHub Pages</div>
+
+  <div class="info-block tip">
+    <span class="info-icon">🆓</span>
+    <p><strong>Бесплатно навсегда.</strong> Без подписок. Ссылка: <code>ваш-ник.github.io/название</code>. Первый раз ~10 минут, второй — 2 минуты.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-card">
+        <h4>Скачай артефакт из Claude</h4>
+        <p>Нажми кнопку скачивания (⬇️) в правом верхнем углу артефакта.</p>
+        <div class="ss-slot">
+          <div class="ss-icon">⬇️</div>
+          <div class="ss-title">Скриншот: кнопка скачивания артефакта в Claude</div>
+          <div class="ss-desc">Иконка в правом верхнем углу панели артефакта</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-card">
+        <h4>Создай аккаунт на GitHub (если нет)</h4>
+        <p>Открой <strong>github.com</strong> → <strong>«Sign up»</strong> → введи email, пароль, имя пользователя → подтверди email.</p>
+        <div class="ss-slot" style="padding:0;overflow:hidden;border-radius:var(--radius-sm);"><img src="https://i.ibb.co/NdQb3rbv/sign-in-github.png" alt="GitHub Sign up страница" style="width:100%; border-radius:8px; display:block;"></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-card">
+        <h4>Создай новый репозиторий</h4>
+        <p>Нажми <strong>«+»</strong> в правом верхнем углу → <strong>«New repository»</strong> → название латиницей без пробелов (например <code>my-landing</code>) → выбери <strong>Public</strong> → <strong>«Create repository»</strong>.</p>
+        <div class="ss-slot" style="padding:0;overflow:hidden;border-radius:var(--radius-sm);"><img src="https://i.ibb.co/wFFGWmnw/create-repo-github.png" alt="GitHub создание репозитория" style="width:100%; border-radius:8px; display:block;"></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">8</div>
+      <div class="step-card">
+        <h4>Загрузи HTML-файл</h4>
+        <p>На странице репозитория нажми <strong>«uploading an existing file»</strong> → перетащи файл → <strong>назови его <code>index.html</code></strong> → <strong>«Commit changes»</strong> (дважды).</p>
+        <div class="ss-slot" style="padding:0;overflow:hidden;border-radius:var(--radius-sm);"><img src="https://i.ibb.co/1fgrzKTJ/create-repo-2.png" alt="GitHub загрузка файла" style="width:100%; border-radius:8px; display:block;"></div>
+        <div class="step-note rose">‼️ Файл ОБЯЗАТЕЛЬНО называется <code>index.html</code> — именно так!</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">9</div>
+      <div class="step-card">
+        <h4>Включи GitHub Pages</h4>
+        <p>Вкладка <strong>«Settings»</strong> → левое меню <strong>«Pages»</strong> → Source: <strong>«Deploy from a branch»</strong> → Branch: <strong>main</strong>, папка: <strong>/ (root)</strong> → <strong>«Save»</strong>.</p>
+        <div class="ss-slot tall">
+          <div class="ss-icon">⚙️</div>
+          <div class="ss-title">Скриншот: раздел Pages в Settings репозитория</div>
+          <div class="ss-desc">Settings → Pages → Source → Branch: main → Save</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num rose-num">10</div>
+      <div class="step-card">
+        <h4>Подожди 1–2 минуты и получи ссылку</h4>
+        <p>Обнови страницу Settings → Pages. Появится зелёный блок со ссылкой: <code>https://ваш-ник.github.io/my-landing</code>.</p>
+        <div class="ss-slot">
+          <div class="ss-icon">🟢</div>
+          <div class="ss-title">Скриншот: зелёный блок с готовой ссылкой</div>
+          <div class="ss-desc">«Your site is live at https://...» в разделе Pages</div>
+        </div>
+        <div class="step-note green" onclick="miniCelebrate(); showToast('🐙 GitHub Pages — теперь у тебя есть бесплатный сайт навсегда!', 3500)" style="cursor:pointer;">
+          🎉 Ссылка готова! Нажми сюда — отпразднуем вместе 🎊
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-footer">
+    <button class="btn btn-ghost" onclick="go('s-img-publish')">← Назад</button>
+    <button class="btn btn-primary" onclick="go('s-checklist', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-check',label:'✅ Проверка',screen:'s-checklist'}])">Финальная проверка →</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCREEN: PUBLISH WHERE — только публикация      -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="screen" id="s-publish-where">
+  <div class="screen-eyebrow">Публикация артефакта</div>
+  <h2 class="screen-title">Как хочешь <span>поделиться?</span></h2>
+  <span class="blue-bar"></span>
+  <p class="screen-desc">Выбери — и получишь пошаговую инструкцию.</p>
+
+  <div class="choice-grid cols1">
+    <div class="choice-btn" onclick="go('s-send-file', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-pub',label:'🚀 Публикация',screen:'s-publish-where'}])">
+      <span class="choice-badge badge-blue">Быстро · Без регистрации</span>
+      <span class="choice-icon">📨</span>
+      <div class="choice-label">Отправить как файл</div>
+      <div class="choice-sub">Скачать HTML и отправить в Telegram или на почту — получатель открывает в браузере</div>
+    </div>
+    <div class="choice-btn" onclick="go('s-tilda-steps', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-pub',label:'🚀 Публикация',screen:'s-publish-where'}])">
+      <span class="choice-badge badge-orange">Нужна платная подписка</span>
+      <span class="choice-icon">🌐</span>
+      <div class="choice-label">Опубликовать на Tilda</div>
+      <div class="choice-sub">Постоянная ссылка на tilda.ws или своём домене — нужна подписка Tilda</div>
+    </div>
+    <div class="choice-btn" onclick="go('s-github-steps', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-pub',label:'🚀 Публикация',screen:'s-publish-where'}])">
+      <span class="choice-badge badge-green">Бесплатно навсегда</span>
+      <span class="choice-icon">🐙</span>
+      <div class="choice-label">Опубликовать на GitHub Pages</div>
+      <div class="choice-sub">Бесплатная постоянная ссылка вида ваш-ник.github.io/название — без подписок</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCREEN: SEND AS FILE                          -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="screen" id="s-send-file">
+  <div class="screen-eyebrow">Отправить файлом</div>
+  <h2 class="screen-title">Скачать и <span>отправить</span></h2>
+  <span class="blue-bar"></span>
+  <p class="screen-desc">Самый быстрый способ. Никакой регистрации. Идеально когда нужно показать одному человеку прямо сейчас.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-card">
+        <h4>Скачай артефакт из Claude</h4>
+        <p>В окне артефакта нажми кнопку скачивания (⬇️) в правом верхнем углу панели.</p>
+        <div class="ss-slot">
+          <div class="ss-icon">⬇️</div>
+          <div class="ss-title">Скриншот: кнопка скачивания артефакта в Claude</div>
+          <div class="ss-desc">Иконка со стрелкой вниз в правом верхнем углу панели артефакта</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-card">
+        <h4>Сохрани с понятным именем</h4>
+        <p>Файл сохранится с расширением <code>.html</code>. Дай имя без пробелов, например <code>landing-page.html</code>.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-card">
+        <h4>Отправь получателю</h4>
+        <p>Отправь файл в Telegram, на почту или через любой мессенджер. Получатель открывает его в браузере — всё работает.</p>
+        <div class="step-note rose">⚠️ Если картинки в артефакте через внешние ссылки — для просмотра нужен интернет. Если встроены через base64 — файл работает без интернета.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-footer">
+    <button class="btn btn-ghost" onclick="go('s-publish-where')">← Назад</button>
+    <button class="btn btn-primary" onclick="go('s-checklist', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-check',label:'✅ Проверка',screen:'s-checklist'}])">Финальная проверка →</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCREEN: TILDA STEPS                           -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="screen" id="s-tilda-steps">
+  <div class="screen-eyebrow">Публикация · Tilda</div>
+  <h2 class="screen-title">Опубликовать <span>на Tilda</span></h2>
+  <span class="blue-bar"></span>
+  <p class="screen-desc">Пошаговая инструкция. Лимит HTML-блока — ~500 КБ. Если артефакт с картинками base64 — сначала переведи их на внешние ссылки.</p>
+
+  <div class="info-block warn">
+    <span class="info-icon">⚠️</span>
+    <p><strong>Картинки через base64?</strong> Если Claude встраивал картинки прямо в код, файл может превышать лимит. <a href="#" onclick="go('s-images'); return false;" style="color:inherit;font-weight:800;">Вернись и переведи их на внешние ссылки →</a></p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-card">
+        <h4>Скачай артефакт из Claude</h4>
+        <p>Нажми кнопку скачивания (⬇️) в правом верхнем углу артефакта. Сохранится как <code>.html</code>-файл.</p>
+        <div class="ss-slot">
+          <div class="ss-icon">⬇️</div>
+          <div class="ss-title">Скриншот: кнопка скачивания артефакта в Claude</div>
+          <div class="ss-desc">Иконка в правом верхнем углу панели артефакта</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-card">
+        <h4>Создай новую страницу в Tilda</h4>
+        <p>Войди в <strong>tilda.cc</strong> → <strong>«Создать сайт»</strong> → дай название → <strong>«Создать страницу»</strong>.</p>
+        <div class="ss-slot" style="padding:0;overflow:hidden;border-radius:var(--radius-sm);"><img src="https://i.ibb.co/NdQb3rbv/sign-in-github.png" alt="GitHub Sign up страница" style="width:100%; border-radius:8px; display:block;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-card">
+        <h4>Создай новый репозиторий</h4>
+        <p>Нажми <strong>«+»</strong> в правом верхнем углу → <strong>«New repository»</strong> → придумай название латиницей без пробелов (например <code>my-landing</code>) → выбери <strong>Public</strong> → <strong>«Create repository»</strong>.</p>
+        <div class="ss-slot" style="padding:0;overflow:hidden;border-radius:var(--radius-sm);"><img src="https://i.ibb.co/wFFGWmnw/create-repo-github.png" alt="GitHub создание репозитория" style="width:100%; border-radius:8px; display:block;"></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-card">
+        <h4>Загрузи HTML-файл</h4>
+        <p>На странице репозитория нажми <strong>«uploading an existing file»</strong> → перетащи файл → назови его <strong><code>index.html</code></strong> → <strong>«Commit changes»</strong> (два раза).</p>
+        <div class="ss-slot" style="padding:0;overflow:hidden;border-radius:var(--radius-sm);"><img src="https://i.ibb.co/1fgrzKTJ/create-repo-2.png" alt="GitHub загрузка файла" style="width:100%; border-radius:8px; display:block;"></div>
+        <div class="step-note rose">‼️ Файл ОБЯЗАТЕЛЬНО называется <code>index.html</code> — именно так, без изменений!</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-card">
+        <h4>Включи GitHub Pages</h4>
+        <p>Вкладка <strong>«Settings»</strong> → левое меню <strong>«Pages»</strong> → Source: <strong>«Deploy from a branch»</strong> → Branch: <strong>main</strong>, папка: <strong>/ (root)</strong> → <strong>«Save»</strong>.</p>
+        <div class="ss-slot tall">
+          <div class="ss-icon">⚙️</div>
+          <div class="ss-title">Скриншот: раздел Pages в Settings репозитория</div>
+          <div class="ss-desc">Settings → Pages → Source → Branch: main → Save</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num rose-num">6</div>
+      <div class="step-card">
+        <h4>Подожди 1–2 минуты и получи ссылку</h4>
+        <p>Обнови страницу Settings → Pages. Появится зелёный блок со ссылкой: <code>https://ваш-ник.github.io/my-landing</code>.</p>
+        <div class="ss-slot">
+          <div class="ss-icon">🟢</div>
+          <div class="ss-title">Скриншот: зелёный блок с готовой ссылкой</div>
+          <div class="ss-desc">«Your site is live at https://...» в разделе Pages</div>
+        </div>
+        <div class="step-note green" onclick="miniCelebrate(); showToast('🐙 GitHub Pages — теперь у тебя есть бесплатный сайт навсегда!', 3500)" style="cursor:pointer;">
+          🎉 Ссылка готова! Нажми сюда — отпразднуем вместе 🎊
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider">Если ссылка не появляется</div>
+  <ul class="checklist">
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Файл называется именно <code>index.html</code>, без скобок и других символов</span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Репозиторий создан как Public, а не Private</span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">В Pages выбрана ветка <code>main</code></span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Подождал ещё — иногда занимает до 5 минут</span></li>
+  </ul>
+
+  <div class="nav-footer">
+    <button class="btn btn-ghost" onclick="go('s-publish-where')">← Назад</button>
+    <button class="btn btn-primary" onclick="go('s-checklist', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-check',label:'✅ Проверка',screen:'s-checklist'}])">Финальная проверка →</button>
+  </div>
+</div>
+
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCREEN: GITHUB STEPS                          -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="screen" id="s-github-steps">
+  <div class="screen-eyebrow">Публикация · GitHub Pages</div>
+  <h2 class="screen-title">Опубликовать <span>на GitHub Pages</span></h2>
+  <span class="blue-bar"></span>
+  <p class="screen-desc">Бесплатно навсегда. Без подписок. Ссылка: <code>ваш-ник.github.io/название</code>. Первый раз ~10 минут.</p>
+
+  <div class="info-block tip">
+    <span class="info-icon">🆓</span>
+    <p><strong>Бесплатно и навсегда.</strong> Единственное условие — репозиторий должен быть публичным (любой может увидеть код страницы).</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-card">
+        <h4>Скачай артефакт из Claude</h4>
+        <p>Нажми кнопку скачивания (⬇️) в правом верхнем углу панели артефакта.</p>
+        <div class="ss-slot">
+          <div class="ss-icon">⬇️</div>
+          <div class="ss-title">Скриншот: кнопка скачивания артефакта в Claude</div>
+          <div class="ss-desc">Иконка в правом верхнем углу панели артефакта</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-card">
+        <h4>Создай аккаунт на GitHub (если нет)</h4>
+        <p>Открой <strong>github.com</strong> → <strong>«Sign up»</strong> → введи email, пароль, имя пользователя → подтверди email.</p>
+        <div class="ss-slot" style="padding:0;overflow:hidden;border-radius:var(--radius-sm);"><img src="https://i.ibb.co/NdQb3rbv/sign-in-github.png" alt="GitHub Sign up страница" style="width:100%; border-radius:8px; display:block;"></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-card">
+        <h4>Создай новый репозиторий</h4>
+        <p>Нажми <strong>«+»</strong> в правом верхнем углу → <strong>«New repository»</strong> → придумай название латиницей без пробелов (например <code>my-landing</code>) → выбери <strong>Public</strong> → <strong>«Create repository»</strong>.</p>
+        <div class="ss-slot" style="padding:0;overflow:hidden;border-radius:var(--radius-sm);"><img src="https://i.ibb.co/wFFGWmnw/create-repo-github.png" alt="GitHub создание репозитория" style="width:100%; border-radius:8px; display:block;"></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-card">
+        <h4>Загрузи HTML-файл</h4>
+        <p>На странице репозитория нажми <strong>«uploading an existing file»</strong> → перетащи файл → назови его <strong><code>index.html</code></strong> → <strong>«Commit changes»</strong> (два раза).</p>
+        <div class="ss-slot" style="padding:0;overflow:hidden;border-radius:var(--radius-sm);"><img src="https://i.ibb.co/1fgrzKTJ/create-repo-2.png" alt="GitHub загрузка файла" style="width:100%; border-radius:8px; display:block;"></div>
+        <div class="step-note rose">‼️ Файл ОБЯЗАТЕЛЬНО называется <code>index.html</code> — именно так, без изменений!</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-card">
+        <h4>Включи GitHub Pages</h4>
+        <p>Вкладка <strong>«Settings»</strong> → левое меню <strong>«Pages»</strong> → Source: <strong>«Deploy from a branch»</strong> → Branch: <strong>main</strong>, папка: <strong>/ (root)</strong> → <strong>«Save»</strong>.</p>
+        <div class="ss-slot tall">
+          <div class="ss-icon">⚙️</div>
+          <div class="ss-title">Скриншот: раздел Pages в Settings репозитория</div>
+          <div class="ss-desc">Settings → Pages → Source → Branch: main → Save</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num rose-num">6</div>
+      <div class="step-card">
+        <h4>Подожди 1–2 минуты и получи ссылку</h4>
+        <p>Обнови страницу Settings → Pages. Появится зелёный блок со ссылкой: <code>https://ваш-ник.github.io/my-landing</code>.</p>
+        <div class="ss-slot">
+          <div class="ss-icon">🟢</div>
+          <div class="ss-title">Скриншот: зелёный блок с готовой ссылкой</div>
+          <div class="ss-desc">«Your site is live at https://...» в разделе Pages</div>
+        </div>
+        <div class="step-note green" onclick="miniCelebrate(); showToast('🐙 GitHub Pages — теперь у тебя есть бесплатный сайт навсегда!', 3500)" style="cursor:pointer;">
+          🎉 Ссылка готова! Нажми сюда — отпразднуем вместе 🎊
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider">Если ссылка не появляется</div>
+  <ul class="checklist">
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Файл называется именно <code>index.html</code>, без скобок и других символов</span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Репозиторий создан как Public, а не Private</span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">В Pages выбрана ветка <code>main</code></span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Подождал ещё — иногда занимает до 5 минут</span></li>
+  </ul>
+
+  <div class="nav-footer">
+    <button class="btn btn-ghost" onclick="go('s-publish-where')">← Назад</button>
+    <button class="btn btn-primary" onclick="go('s-checklist', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-check',label:'✅ Проверка',screen:'s-checklist'}])">Финальная проверка →</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCREEN: IMG PROMPTS                           -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="screen" id="s-img-prompts">
+  <div class="screen-eyebrow">Картинки · Подравнивание</div>
+  <h2 class="screen-title">Промпты для <span>подравнивания</span></h2>
+  <span class="blue-bar"></span>
+  <p class="screen-desc">Используй эти готовые промпты чтобы отрегулировать вид картинки в артефакте.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num" style="background:var(--blue-soft);color:var(--blue);">○</div>
+      <div class="step-card">
+        <h4>Сделать круглой</h4>
+        <div class="prompt-wrap"><div class="prompt-block"><div class="prompt-lbl">Промпт</div><div class="prompt-text">«Сделай картинку круглой»</div><button class="copy-btn" onclick="copyText(this,'Сделай картинку круглой')">Копировать</button></div></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:var(--blue-soft);color:var(--blue);">↔</div>
+      <div class="step-card">
+        <h4>Выровнять по центру</h4>
+        <div class="prompt-wrap"><div class="prompt-block"><div class="prompt-lbl">Промпт</div><div class="prompt-text">«Выровняй картинку по центру»</div><button class="copy-btn" onclick="copyText(this,'Выровняй картинку по центру')">Копировать</button></div></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:var(--blue-soft);color:var(--blue);">⟷</div>
+      <div class="step-card">
+        <h4>Ограничить ширину</h4>
+        <div class="prompt-wrap"><div class="prompt-block"><div class="prompt-lbl">Промпт</div><div class="prompt-text">«Ограничь ширину картинки 400px, сохрани пропорции»</div><button class="copy-btn" onclick="copyText(this,'Ограничь ширину картинки 400px, сохрани пропорции')">Копировать</button></div></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:var(--blue-soft);color:var(--blue);">🖼</div>
+      <div class="step-card">
+        <h4>Фон для секции</h4>
+        <div class="prompt-wrap"><div class="prompt-block"><div class="prompt-lbl">Промпт</div><div class="prompt-text">«Сделай картинку фоном для секции героя, с тёмным оверлеем»</div><button class="copy-btn" onclick="copyText(this,'Сделай картинку фоном для секции героя, с тёмным оверлеем')">Копировать</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-footer">
+    <button class="btn btn-ghost" onclick="go('s-img-base64')">← Назад</button>
+    <button class="btn btn-primary" onclick="go('s-checklist', [{id:'bc-root',label:'🏠 Старт',screen:'s-root'},{id:'bc-check',label:'✅ Проверка',screen:'s-checklist'}])">Финальная проверка →</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SCREEN: CHECKLIST                             -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="screen" id="s-checklist">
+  <div class="screen-eyebrow">Финальная проверка</div>
+  <h2 class="screen-title">Чеклист после <span>публикации</span></h2>
+  <span class="blue-bar"></span>
+  <p class="screen-desc">Всегда проверяй с разных устройств — одна страница может вести себя по-разному на компьютере и телефоне.</p>
+
+  <div class="section-divider">💻 Компьютер</div>
+  <ul class="checklist">
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Страница открывается по ссылке без ошибок</span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Все картинки загружаются</span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Все кнопки кликабельны и ведут куда нужно</span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Скролл плавный, ничего не залипает</span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Текст нигде не обрезается и не наезжает на элементы</span></li>
+  </ul>
+
+  <div class="section-divider">📱 Телефон</div>
+  <ul class="checklist">
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Текст читаем без горизонтального скролла</span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Кнопки достаточно большие чтобы нажать пальцем</span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Блоки не обрезаются по краям экрана</span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Картинки не выходят за экран</span></li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="check-text">Шрифт не меньше 14px — удобно читать</span></li>
+  </ul>
+
+  <div class="section-divider">Что-то не так? Промпты для исправления</div>
+
+  <div class="compare-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Проблема</th><th class="hl">Промпт для Claude</th></tr></thead>
+      <tbody>
+        <tr><td>Блок обрезается на телефоне</td><td class="hl">«На телефоне [блок] обрезается справа — исправь отступы и добавь overflow:hidden»</td></tr>
+        <tr><td>Кнопки слишком мелкие</td><td class="hl">«Увеличь все кнопки — мин. высота 44px, padding не меньше 12px»</td></tr>
+        <tr><td>Картинки выходят за экран</td><td class="hl">«Добавь всем картинкам max-width:100% и height:auto»</td></tr>
+        <tr><td>Текст слишком мелкий</td><td class="hl">«Увеличь базовый шрифт до 16px, заголовки пропорционально»</td></tr>
+        <tr><td>Скролл залипает</td><td class="hl">«Убери overflow:hidden с основного контейнера»</td></tr>
+        <tr><td>Форма не помещается</td><td class="hl">«Сделай форму адаптивной — на телефоне поля на всю ширину»</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prompt-wrap">
+    <div class="prompt-block">
+      <div class="prompt-lbl">Промпт — полный аудит мобильной версии</div>
+      <div class="prompt-text">«Проверь этот артефакт только с точки зрения телефона. Представь экран шириной 375px (iPhone). Найди и исправь все проблемы: текст который вылезает за край, кнопки меньше 44px по высоте, картинки которые выходят за экран, блоки с фиксированной шириной в пикселях, шрифт меньше 14px, элементы которые на десктопе в ряд, а на телефоне должны быть в колонку. Исправь всё найденное. Десктопную версию не трогай.»</div>
+      <button class="copy-btn" onclick="copyText(this,'Проверь этот артефакт только с точки зрения телефона. Представь экран шириной 375px (iPhone). Найди и исправь все проблемы: текст который вылезает за край, кнопки меньше 44px по высоте, картинки которые выходят за экран, блоки с фиксированной шириной в пикселях, шрифт меньше 14px, элементы которые на десктопе в ряд, а на телефоне должны быть в колонку. Исправь всё найденное. Десктопную версию не трогай.')">Копировать</button>
+    </div>
+  </div>
+
+  <div class="success-box">
+    <div class="success-emoji">🎉</div>
+    <h3>Ты это сделал!</h3>
+    <p>Картинки добавлены, страница опубликована — это реально работающий навык. Пользуйся в любых проектах, ты теперь умеешь!</p>
+    <button class="btn btn-primary" onclick="celebrate(); showToast('🏆 Ты молодец! Это был непростой процесс — но ты справился!', 4000); go('s-root', [])">↺ Начать сначала</button>
+  </div>
+</div>
+
+</div><!-- /wizard-wrap -->
+
+<script>
+  // ════════════════════════════════════════════════
+  // PROGRESS & ENCOURAGEMENT DATA
+  // ════════════════════════════════════════════════
+  const SCREEN_PROGRESS = {
+    's-root':                  { pct: 0,   msg: null },
+    's-images':                { pct: 12,  msg: { text: '🖼 Отлично — определились с задачей!', cls: 'blue-bubble' } },
+    's-img-base64':            { pct: 25,  msg: { text: '💪 Хорошо, разбираемся с картинками', cls: 'blue-bubble' } },
+    's-img-publish':           { pct: 25,  msg: { text: '🎯 Правильный выбор — идём дальше!', cls: 'blue-bubble' } },
+    's-img-drive-then-tilda':  { pct: 35,  msg: { text: '🚀 Всё получится, шаг за шагом!', cls: 'rose-bubble' } },
+    's-img-drive-then-github': { pct: 35,  msg: { text: '🚀 Отличный путь, начинаем!', cls: 'rose-bubble' } },
+    's-publish-where':         { pct: 12,  msg: { text: '📍 Определяемся с платформой', cls: 'blue-bubble' } },
+    's-send-file':             { pct: 30,  msg: { text: '⚡ Самый быстрый способ — молодец!', cls: 'green-bubble' } },
+    's-tilda-steps':           { pct: 30,  msg: { text: '💪 Tilda — это не сложно, обещаем!', cls: 'rose-bubble' } },
+    's-github-steps':          { pct: 30,  msg: { text: '🐙 GitHub — звучит страшно, на деле просто!', cls: 'blue-bubble' } },
+    's-img-prompts':           { pct: 80,  msg: { text: '✨ Почти готово, финальные штрихи!', cls: 'green-bubble' } },
+    's-checklist':             { pct: 90,  msg: { text: '🏁 Финишная прямая — ты молодец!', cls: 'green-bubble' } },
+  };
+
+  // Toasts shown when arriving at key screens
+  const SCREEN_TOASTS = {
+    's-img-drive-then-tilda':  '🎉 Картинки добавили — это был главный шаг!',
+    's-img-drive-then-github': '🎉 Картинки добавили — это был главный шаг!',
+    's-send-file':             '👏 Сейчас разберёмся и у тебя будет файл!',
+    's-tilda-steps':           '💡 Непростой путь — но ты уже на нём!',
+    's-github-steps':          '💡 Непростой путь — но ты уже на нём!',
+    's-checklist':             '🏆 Это уже финал — почти сделано!',
+  };
+
+  // ════════════════════════════════════════════════
+  // CONFETTI ENGINE
+  // ════════════════════════════════════════════════
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let animFrame = null;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  const COLORS = ['#0486d4','#ec79a1','#34c759','#ff9500','#9ad5f8','#ff87b0','#febc2e','#a8e6bc'];
+
+  function spawnParticle(x, y) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 3 + Math.random() * 7;
+    return {
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 4,
+      size: 5 + Math.random() * 7,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      rot: Math.random() * 360,
+      rotV: (Math.random() - 0.5) * 8,
+      shape: Math.random() > 0.5 ? 'rect' : 'circle',
+      life: 1,
+      decay: 0.012 + Math.random() * 0.01,
+    };
+  }
+
+  function burst(x, y, count) {
+    for (let i = 0; i < count; i++) particles.push(spawnParticle(x, y));
+    if (!animFrame) animateConfetti();
+  }
+
+  function burstRandom(count) {
+    for (let i = 0; i < count; i++) {
+      const x = Math.random() * canvas.width;
+      const y = -10;
+      const p = spawnParticle(x, y);
+      p.vy = 2 + Math.random() * 5;
+      p.vx = (Math.random() - 0.5) * 4;
+      particles.push(p);
+    }
+    if (!animFrame) animateConfetti();
+  }
+
+  function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.18; // gravity
+      p.vx *= 0.99;
+      p.rot += p.rotV;
+      p.life -= p.decay;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      if (p.shape === 'rect') {
+        ctx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size/2, 0, Math.PI*2);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+    if (particles.length > 0) {
+      animFrame = requestAnimationFrame(animateConfetti);
+    } else {
+      animFrame = null;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  function celebrate() {
+    // Multiple bursts from different positions
+    const cx = canvas.width / 2;
+    burst(cx * 0.3, canvas.height * 0.4, 30);
+    setTimeout(() => burst(cx * 1.7, canvas.height * 0.35, 30), 150);
+    setTimeout(() => burstRandom(40), 300);
+    setTimeout(() => burst(cx, canvas.height * 0.3, 50), 500);
+    setTimeout(() => burstRandom(30), 800);
+  }
+
+  function miniCelebrate() {
+    const cx = canvas.width / 2;
+    burst(cx, canvas.height * 0.5, 25);
+    setTimeout(() => burst(cx * 0.4, canvas.height * 0.4, 15), 200);
+    setTimeout(() => burst(cx * 1.6, canvas.height * 0.4, 15), 350);
+  }
+
+  // ════════════════════════════════════════════════
+  // TOAST SYSTEM
+  // ════════════════════════════════════════════════
+  function showToast(text, duration) {
+    duration = duration || 3200;
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = text;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.classList.add('fadeout');
+      setTimeout(() => toast.remove(), 400);
+    }, duration);
+  }
+
+  // ════════════════════════════════════════════════
+  // PROGRESS BAR
+  // ════════════════════════════════════════════════
+  function updateProgress(screenId) {
+    const data = SCREEN_PROGRESS[screenId];
+    if (!data) return;
+    const bar = document.getElementById('progress-bar-inner');
+    const label = document.getElementById('progress-label');
+    const bubble = document.getElementById('encourage-bubble');
+    const strip = document.getElementById('progress-strip');
+
+    bar.style.width = data.pct + '%';
+    label.textContent = data.pct + '%';
+
+    if (data.pct >= 90) {
+      bar.classList.add('celebrating');
+      strip.classList.add('celebrating');
+    } else {
+      bar.classList.remove('celebrating');
+      strip.classList.remove('celebrating');
+    }
+
+    if (data.msg) {
+      bubble.textContent = data.msg.text;
+      bubble.className = 'encourage-bubble visible ' + data.msg.cls;
+    } else {
+      bubble.className = 'encourage-bubble';
+    }
+  }
+
+  // ════════════════════════════════════════════════
+  // STATE
+  // ════════════════════════════════════════════════
+  let currentScreen = 's-root';
+
+  // ════════════════════════════════════════════════
+  // NAVIGATION
+  // ════════════════════════════════════════════════
+  function go(screenId, crumbs) {
+    document.querySelector('.screen.active')?.classList.remove('active');
+    const target = document.getElementById(screenId);
+    if (!target) return;
+    target.classList.add('active');
+    currentScreen = screenId;
+
+    if (crumbs !== undefined) buildBreadcrumb(crumbs);
+
+    // Progress
+    updateProgress(screenId);
+
+    // Toast
+    if (SCREEN_TOASTS[screenId]) {
+      setTimeout(() => showToast(SCREEN_TOASTS[screenId]), 400);
+    }
+
+    // Celebration effects
+    if (screenId === 's-checklist') {
+      setTimeout(celebrate, 300);
+    } else if (screenId === 's-img-drive-then-tilda' || screenId === 's-img-drive-then-github') {
+      setTimeout(miniCelebrate, 200);
+    } else if (screenId === 's-send-file') {
+      setTimeout(miniCelebrate, 200);
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function buildBreadcrumb(crumbs) {
+    const bc = document.getElementById('breadcrumb');
+    bc.innerHTML = '';
+    crumbs.forEach((c, i) => {
+      const span = document.createElement('span');
+      span.className = 'bc-item clickable';
+      span.textContent = c.label;
+      span.onclick = () => go(c.screen, crumbs.slice(0, i));
+      bc.appendChild(span);
+      if (i < crumbs.length - 1) {
+        const sep = document.createElement('span');
+        sep.className = 'bc-sep'; sep.textContent = '›';
+        bc.appendChild(sep);
+      }
+    });
+    if (crumbs.length > 0) {
+      const sep = document.createElement('span');
+      sep.className = 'bc-sep'; sep.textContent = '›';
+      bc.appendChild(sep);
+      const cur = document.createElement('span');
+      cur.className = 'bc-item active';
+      const titleEl = document.getElementById(currentScreen)?.querySelector('.screen-title');
+      cur.textContent = titleEl ? titleEl.textContent.trim().substring(0, 30) : '…';
+      bc.appendChild(cur);
+    } else {
+      const root = document.createElement('span');
+      root.className = 'bc-item active';
+      root.textContent = '🏠 Старт';
+      bc.appendChild(root);
+    }
+  }
+
+  // ════════════════════════════════════════════════
+  // CHECKLIST — celebrate when all checked
+  // ════════════════════════════════════════════════
+  function toggleCheck(box) {
+    box.classList.toggle('done');
+    const txt = box.nextElementSibling;
+    if (txt) txt.classList.toggle('done-text');
+
+    // Count checked in current screen
+    const screen = box.closest('.screen');
+    const all = screen.querySelectorAll('.check-box');
+    const done = screen.querySelectorAll('.check-box.done');
+    if (done.length === all.length && all.length > 0) {
+      setTimeout(() => {
+        celebrate();
+        showToast('🏆 Все пункты выполнены — ты просто огонь!', 4000);
+      }, 200);
+    } else if (done.length > 0 && done.length % 3 === 0) {
+      miniCelebrate();
+    }
+  }
+
+  // ════════════════════════════════════════════════
+  // FAQ
+  // ════════════════════════════════════════════════
+  function toggleFaq(qEl) {
+    qEl.closest('.faq-item').classList.toggle('open');
+  }
+
+  // ════════════════════════════════════════════════
+  // COPY
+  // ════════════════════════════════════════════════
+  function copyText(btn, text) {
+    const orig = btn.textContent;
+    const finish = () => {
+      btn.textContent = '✓ Скопировано';
+      btn.classList.add('copied');
+      showToast('📋 Промпт скопирован — вставляй в Claude!', 2000);
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+    };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(finish).catch(() => fallback(text, finish));
+    } else { fallback(text, finish); }
+  }
+  function fallback(text, cb) {
+    const el = document.createElement('textarea');
+    el.value = text; document.body.appendChild(el);
+    el.select(); document.execCommand('copy');
+    document.body.removeChild(el); cb();
+  }
+
+  // ════════════════════════════════════════════════
+  // INIT — celebrate big on checklist success box button
+  // ════════════════════════════════════════════════
+  document.addEventListener('DOMContentLoaded', () => {
+    // Attach celebrate to the final "Начать сначала" area
+    // and show a warm welcome
+    setTimeout(() => showToast('👋 Привет! Сейчас разберёмся вместе — это проще, чем кажется 💙', 3500), 600);
+  });
+</script>
+</body>
+</html>
